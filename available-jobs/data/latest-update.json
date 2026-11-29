@@ -1,34 +1,12 @@
 {
-  "checkedAt": "2026-11-28T08:40:13.548Z",
-  "newJobs": [
-    {
-      "company": "Destiny Sscience",
-      "title": "Growth Marketing Manager – Mobile App",
-      "priority": "High",
-      "category": "general",
-      "source": "LinkedIn",
-      "mode": "remote",
-      "location": "West Delhi, Delhi, India",
-      "url": "https://www.linkedin.com/jobs/view/4495086932",
-      "active": true,
-      "discoveredAt": "2026-11-28T08:38:48.817Z",
-      "matchScore": 75,
-      "fit": "Strong",
-      "why": "Profile match: matches growth and growth marketing; matches the target seniority; remote matches the work preference.",
-      "lastStatus": 429,
-      "lastChecked": "2026-11-28T08:40:06.812Z",
-      "checkNote": "inconclusive-429",
-      "roleMatch": true,
-      "modeMatch": true,
-      "locationMatch": true
-    }
-  ],
+  "checkedAt": "2026-11-29T08:16:16.045Z",
+  "newJobs": [],
   "closedJobs": [],
   "totals": {
-    "active": 1869,
+    "active": 1872,
     "aso": 28,
-    "remote": 1136,
-    "linkedIn": 1088,
+    "remote": 1139,
+    "linkedIn": 1091,
     "companySources": 781
   }
 }
