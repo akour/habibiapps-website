@@ -6,3 +6,12 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 .space-tile .tile-caption{inset:0 0 auto;padding:17px 22px 45px;align-items:start;background:linear-gradient(#101b28bd,transparent)}
 @media(max-width:560px){.site-header nav a{min-height:36px;display:inline-flex;align-items:center}.space-tile .tile-caption{padding:13px 15px 35px}.space-tile .tile-caption strong{font-size:19px}.footer-bottom>div a{padding-block:8px}}
+.tile-caption>span{min-width:0;flex:1}.tile-caption strong{max-width:100%}
+.game-links{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:19px}.game-info .game-links .text-link{margin-top:0}.game-info h3{line-height:1.12}.game-info h3 a:hover{color:var(--coral)}
+.game-art-plain{display:flex;align-items:flex-end;background:var(--dark)}.game-art-plain .art-label{color:var(--paper);padding:22px 72px 22px 22px;font-size:clamp(26px,2.4vw,34px);font-weight:600;letter-spacing:-.045em;line-height:1.08}
+.upcoming-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.identity-links{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:22px}.identity-links .text-link{margin:0}
+.app-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 48px}.app-list li{margin:0;padding:16px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45}.app-list a{font-weight:600}.app-list a:hover{color:var(--coral)}
+a.outline-pill:hover{border-color:var(--ink);color:var(--ink)}
+.product-hero h1{font-size:clamp(40px,4.6vw,68px)}
+@media(max-width:800px){.app-list{grid-template-columns:1fr}}

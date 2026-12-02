@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://habibiapps.com/</loc></url>
+  <url><loc>https://habibiapps.com/habibirun/</loc></url>
+  <url><loc>https://habibiapps.com/habibirun/about.html</loc></url>
+  <url><loc>https://habibiapps.com/habibirun/privacy.html</loc></url>
+  <url><loc>https://habibiapps.com/habibirun/support.html</loc></url>
+  <url><loc>https://habibiapps.com/habibirun/presskit.html</loc></url>
   <url><loc>https://habibiapps.com/about/</loc></url>
   <url><loc>https://habibiapps.com/services/</loc></url>
   <url><loc>https://habibiapps.com/privacy/</loc></url>

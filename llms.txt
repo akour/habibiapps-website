@@ -9,10 +9,16 @@ Sitemap: https://habibiapps.com/sitemap.xml
 
 ## Identity
 
-- [About Habibi Apps](https://habibiapps.com/about/): Company information, founder Ahmed Akour, and the public identity links used by Habibi Apps.
-- [LinkedIn](https://www.linkedin.com/in/akour/): Professional profile.
-- [GitHub](https://github.com/akour): Projects and code.
-- [Google Play publisher](https://play.google.com/store/apps/developer?id=Habibi+%40pps): Habibi Apps apps and games.
+- Person: Ahmed Akour (legal name Ahmed Abdel Majid Khaled Akour), based in Jordan. Founder of Habibi Apps and Sorted. More than 15 years in mobile products, ASO, AEO, game publishing, and LiveOps. Email akour@habibiapps.com.
+  - Canonical id: https://habibiapps.com/about/#person
+  - [LinkedIn](https://www.linkedin.com/in/akour/): Professional profile.
+  - [GitHub](https://github.com/akour): Projects and code.
+- Organization: Habibi Apps, https://habibiapps.com/. Legal entity Ahmed Akour for Online Marketing. Google Play developer name "Habibi @pps" (also "HabibiApps").
+  - Canonical id: https://habibiapps.com/#organization
+  - [Google Play publisher](https://play.google.com/store/apps/developer?id=Habibi+%40pps): Habibi Apps apps and games.
+  - [Habibi Apps on LinkedIn](https://www.linkedin.com/company/habibi-apps): Company profile.
+- [About Habibi Apps](https://habibiapps.com/about/): Company information, founder Ahmed Akour, published apps, and the public identity links used by Habibi Apps.
+- Sorted (also Sort3d), https://sort3d.space: another venture founded by Ahmed Akour in September 2026. An organic growth, ASO, and AEO workspace. Repository: https://github.com/akour/sorted
 
 ## Primary pages
 
@@ -25,16 +31,24 @@ Sitemap: https://habibiapps.com/sitemap.xml
 
 ## Products
 
-Void Stack and Habibi, Run! are published on Google Play. The four games with local product pages below are in development; no release dates are announced.
+Six Habibi Apps products are live on Google Play. The name in each heading is the Google Play title.
+
+- [Habibi, Run! Juha's Bad Day](https://habibiapps.com/habibirun/): Android game with five stages. Also known as Habibi, Run! and Juha's Bad Day. Package `com.oneapps.habibirun`. [Google Play](https://play.google.com/store/apps/details?id=com.oneapps.habibirun). Pages: [home](https://habibiapps.com/habibirun/), [about](https://habibiapps.com/habibirun/about.html), [privacy](https://habibiapps.com/habibirun/privacy.html), [support](https://habibiapps.com/habibirun/support.html), [press kit](https://habibiapps.com/habibirun/presskit.html).
+- [Latte Match: Match 3 game](https://habibiapps.com/lattematch/): Cosy coffee-shop match-3 puzzle with three orders per shift, no timers, no lives, and offline play. Also known as 3 Match Latte and Latte Match 3. Package `com.habibiapps.lattematch3`. [Google Play](https://play.google.com/store/apps/details?id=com.habibiapps.lattematch3).
+- [Time Void: what came first?](https://habibiapps.com/what-came-first/): Discovery quiz where players choose which of two things came first; designed to play fully offline. Also known as What Came First?. Package `com.whatcamefirst.game`. [Google Play](https://play.google.com/store/apps/details?id=com.whatcamefirst.game).
+- [Void Stack: Space Stack Game](https://voidstack.habibiapps.com/): Relaxing space stacker. One more block, a little further into the universe. Package `com.oneapps.voidstack`. [Google Play](https://play.google.com/store/apps/details?id=com.oneapps.voidstack).
+- [Void Dash: Space Jump Game](https://akour.github.io/void-dash/): Space jump game for Android. Package `com.oneapps.voiddash002`. [Google Play](https://play.google.com/store/apps/details?id=com.oneapps.voiddash002).
+- [Khalas - Tame your ADHD](https://khalas.habibiapps.com/): Productivity app for Android, not a game. Package `com.habibiapps.routines`. [Google Play](https://play.google.com/store/apps/details?id=com.habibiapps.routines).
+
+## In development
+
+Balance Blast and Mosaic Drop have product pages on this site and are still in development. No release dates are announced. They are not part of the live Google Play list above.
 
 - [Balance Blast](https://habibiapps.com/balanceblast/): Physics-driven block puzzle from Habibi Apps focused on clearing lines, managing weight and torque, and keeping the scale balanced.
-- [3 Match Latte](https://habibiapps.com/lattematch/): Cosy coffee-shop match-3 puzzle with three orders per shift, no timers, no lives, and offline play.
 - [Mosaic Drop](https://habibiapps.com/mosaicdrop/): Relaxing 8×8 block puzzle with rows and columns to clear, combos, daily challenges, and missions.
-- [What Came First?](https://habibiapps.com/what-came-first/): Discovery quiz where players choose which of two things came first; designed to play fully offline.
-- [Void Stack on Google Play](https://play.google.com/store/apps/details?id=com.oneapps.voidstack): Published Habibi Apps product.
-- [Juha's Bad Day: Habibi, Run! on Google Play](https://play.google.com/store/apps/details?id=com.oneapps.habibirun): Published Habibi Apps product.
 
 ## Policies
 
-- [3 Match Latte privacy policy](https://habibiapps.com/lattematch/privacy/): Privacy policy for 3 Match Latte.
-- [What Came First? privacy policy](https://habibiapps.com/what-came-first/privacy/): Privacy policy for What Came First?.
+- [Latte Match: Match 3 game privacy policy](https://habibiapps.com/lattematch/privacy/): Privacy policy for Latte Match: Match 3 game.
+- [Time Void: what came first? privacy policy](https://habibiapps.com/what-came-first/privacy/): Privacy policy for Time Void: what came first?.
+- [Habibi, Run! Juha's Bad Day privacy policy](https://habibiapps.com/habibirun/privacy.html): Privacy policy served with the Habibi, Run! site.
