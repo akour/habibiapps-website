@@ -1,18 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://habibiapps.com/</loc></url>
-  <url><loc>https://habibiapps.com/about/</loc></url>
-  <url><loc>https://habibiapps.com/services/</loc></url>
-  <url><loc>https://habibiapps.com/privacy/</loc></url>
-  <url><loc>https://habibiapps.com/case-studies/</loc></url>
-  <url><loc>https://habibiapps.com/available-jobs/</loc></url>
-  <url><loc>https://habibiapps.com/available-jobs/privacy.html</loc></url>
-  <url><loc>https://habibiapps.com/available-jobs/terms.html</loc></url>
-  <url><loc>https://habibiapps.com/balanceblast/</loc></url>
-  <url><loc>https://habibiapps.com/lattematch/</loc></url>
-  <url><loc>https://habibiapps.com/lattematch/privacy/</loc></url>
-  <url><loc>https://habibiapps.com/mosaicdrop/</loc></url>
-  <url><loc>https://habibiapps.com/testimonials/</loc></url>
-  <url><loc>https://habibiapps.com/what-came-first/</loc></url>
-  <url><loc>https://habibiapps.com/what-came-first/privacy/</loc></url>
+  <url><loc>https://habibiapps.com/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://habibiapps.com/ahmed-akour/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://habibiapps.com/about/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://habibiapps.com/services/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://habibiapps.com/case-studies/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://habibiapps.com/testimonials/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://habibiapps.com/available-jobs/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://habibiapps.com/available-jobs/privacy.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://habibiapps.com/available-jobs/terms.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://habibiapps.com/balanceblast/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://habibiapps.com/lattematch/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://habibiapps.com/lattematch/privacy/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://habibiapps.com/mosaicdrop/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://habibiapps.com/what-came-first/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://habibiapps.com/what-came-first/privacy/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://habibiapps.com/privacy/</loc><lastmod>2026-12-02</lastmod></url>
 </urlset>

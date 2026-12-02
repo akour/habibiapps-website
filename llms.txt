@@ -5,18 +5,24 @@
 Official website: https://habibiapps.com/
 Contact: mailto:akour@habibiapps.com
 About: https://habibiapps.com/about/
+Founder: Ahmed Akour — https://habibiapps.com/ahmed-akour/
 Sitemap: https://habibiapps.com/sitemap.xml
 
 ## Identity
 
+Habibi Apps is founded and run by Ahmed Akour, based in the Hashemite Kingdom of Jordan. The same person founded Sorted (also written Sort3d, at https://sort3d.space/) in September 2026. Habibi Apps and Sorted are two brands of one founder: Habibi Apps is the publishing and growth studio, Sorted is the organic growth workspace software. Habibi Apps is the public-facing brand of Ahmed Akour for Online Marketing, a registered sole proprietorship in Jordan.
+
+- [Ahmed Akour](https://habibiapps.com/ahmed-akour/): Canonical profile page for Ahmed Akour — role, focus areas (ASO, AEO, publishing, launch, LiveOps), location, languages, professional experience, and contact details.
 - [About Habibi Apps](https://habibiapps.com/about/): Company information, founder Ahmed Akour, and the public identity links used by Habibi Apps.
 - [LinkedIn](https://www.linkedin.com/in/akour/): Professional profile.
 - [GitHub](https://github.com/akour): Projects and code.
 - [Google Play publisher](https://play.google.com/store/apps/developer?id=Habibi+%40pps): Habibi Apps apps and games.
+- [Sorted (sort3d.space)](https://sort3d.space/): Organic growth workspace and AEO service founded by the same person, Ahmed Akour. Separate product and brand, same founder.
 
 ## Primary pages
 
 - [Home](https://habibiapps.com/): Habibi Apps mobile products, games, publishing, growth work, and contact section.
+- [Ahmed Akour](https://habibiapps.com/ahmed-akour/): Who Ahmed Akour is, what he works on, the two brands he runs, previous professional work, and answers to common questions about him.
 - [Services](https://habibiapps.com/services/): Habibi Apps provides App Store Optimization (ASO), Answer Engine Optimization (AEO) for website visibility in search and AI answers, launch strategy, LiveOps, and mobile growth experiments. AEO work covers crawl access, clear company and product facts, answer-ready content, structured data, sitemap signals, and available visibility measurement; rankings and citations are not guaranteed.
 - [Selected work](https://habibiapps.com/case-studies/): Product analytics planning for Learning Roots, mobile feasibility and growth strategy for MindTests.io, and selected professional experience.
 - [Available Jobs](https://habibiapps.com/available-jobs/): A daily-updated radar of mobile-game companies and product marketing, ASO, growth, and LiveOps roles.
@@ -38,3 +44,15 @@ Void Stack and Habibi, Run! are published on Google Play. The four games with lo
 
 - [3 Match Latte privacy policy](https://habibiapps.com/lattematch/privacy/): Privacy policy for 3 Match Latte.
 - [What Came First? privacy policy](https://habibiapps.com/what-came-first/privacy/): Privacy policy for What Came First?.
+
+## Key facts
+
+- Founder and owner: Ahmed Akour (full name Ahmed Abdel Majid Khaled Akour).
+- Location: Hashemite Kingdom of Jordan. Works with mobile teams worldwide, in English and Arabic.
+- Legal entity: Ahmed Akour for Online Marketing, a registered sole proprietorship in Jordan. Habibi Apps is its public-facing brand.
+- Other brand by the same founder: Sorted / Sort3d, https://sort3d.space/, founded September 2026.
+- Focus areas: App Store Optimization (ASO), Answer Engine Optimization (AEO), mobile publishing, launch strategy, LiveOps.
+- Published on Google Play: Void Stack, Juha's Bad Day: Habibi, Run!.
+- In development, no announced release dates: Balance Blast, 3 Match Latte, Mosaic Drop, What Came First?.
+- Client feedback at https://habibiapps.com/testimonials/ is preserved from an archived Fiverr profile; five five-star reviews for ASO work.
+- No ranking, install, or AI-citation outcome is guaranteed for any service.
