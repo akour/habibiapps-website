@@ -1,55 +1,12 @@
 {
-  "checkedAt": "2026-12-12T15:19:19.049Z",
-  "newJobs": [
-    {
-      "company": "Agility Partners",
-      "title": "Product Marketing Manager",
-      "priority": "High",
-      "category": "general",
-      "source": "LinkedIn",
-      "mode": "remote",
-      "location": "Redmond, WA",
-      "url": "https://www.linkedin.com/jobs/view/4501564737",
-      "active": true,
-      "discoveredAt": "2026-12-12T15:17:49.530Z",
-      "matchScore": 75,
-      "fit": "Strong",
-      "why": "Profile match: matches product marketing; matches the target seniority; remote matches the work preference.",
-      "lastStatus": 429,
-      "lastChecked": "2026-12-12T15:19:17.767Z",
-      "checkNote": "inconclusive-429",
-      "roleMatch": true,
-      "modeMatch": true,
-      "locationMatch": true
-    },
-    {
-      "company": "MeetMinded",
-      "title": "Growth Manager (Mobile app)",
-      "priority": "High",
-      "category": "general",
-      "source": "LinkedIn",
-      "mode": "remote",
-      "location": "Ljubljana, Slovenia",
-      "url": "https://www.linkedin.com/jobs/view/4500133120",
-      "active": true,
-      "discoveredAt": "2026-12-12T15:17:50.836Z",
-      "matchScore": 75,
-      "fit": "Strong",
-      "why": "Profile match: matches growth; matches the target seniority; remote matches the work preference.",
-      "lastStatus": 429,
-      "lastChecked": "2026-12-12T15:19:17.772Z",
-      "checkNote": "inconclusive-429",
-      "roleMatch": true,
-      "modeMatch": true,
-      "locationMatch": true
-    }
-  ],
+  "checkedAt": "2026-12-13T14:06:02.492Z",
+  "newJobs": [],
   "closedJobs": [],
   "totals": {
-    "active": 1980,
-    "aso": 28,
-    "remote": 1214,
-    "linkedIn": 1155,
+    "active": 1979,
+    "aso": 27,
+    "remote": 1213,
+    "linkedIn": 1154,
     "companySources": 825
   }
 }
