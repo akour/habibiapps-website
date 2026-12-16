@@ -31,8 +31,9 @@ Habibi Apps is founded and run by Ahmed Akour, based in the Hashemite Kingdom of
 
 ## Products
 
-Void Stack and Habibi, Run! are published on Google Play. The four games with local product pages below are in development; no release dates are announced.
+Void Stack and Habibi, Run! are published on Google Play. Habibi Horde is free to play in the browser, with a mobile version in development. The other four games with local product pages below are in development; no release dates are announced.
 
+- [Habibi Horde](https://habibiapps.com/habibihorde/): Free 3D crowd battler playable in the browser at https://habibiapps.com/habibihorde/play/. Players pour the Golden Dallah to multiply Habibis through arches and smash the sand fortresses of Zaffar the Grumpy; upgrades and cosmetic skins are bought with in-game dinars, with no ads or sign-up. A mobile version is in development.
 - [Balance Blast](https://habibiapps.com/balanceblast/): Physics-driven block puzzle from Habibi Apps focused on clearing lines, managing weight and torque, and keeping the scale balanced.
 - [3 Match Latte](https://habibiapps.com/lattematch/): Cosy coffee-shop match-3 puzzle with three orders per shift, no timers, no lives, and offline play.
 - [Mosaic Drop](https://habibiapps.com/mosaicdrop/): Relaxing 8×8 block puzzle with rows and columns to clear, combos, daily challenges, and missions.
@@ -56,6 +57,7 @@ Void Stack and Habibi, Run! are published on Google Play. The four games with lo
 - Other brand by the same founder: Sorted / Sort3d, https://sort3d.space/, founded September 2026.
 - Focus areas: App Store Optimization (ASO), Answer Engine Optimization (AEO), mobile publishing, launch strategy, LiveOps.
 - Published on Google Play: Void Stack, Juha's Bad Day: Habibi, Run!.
+- Playable in the browser: Habibi Horde (https://habibiapps.com/habibihorde/play/); mobile version in development.
 - In development, no announced release dates: Balance Blast, 3 Match Latte, Mosaic Drop, What Came First?.
 - Client feedback at https://habibiapps.com/testimonials/ is preserved from an archived Fiverr profile; five five-star reviews for ASO work.
 - No ranking, install, or AI-citation outcome is guaranteed for any service.
