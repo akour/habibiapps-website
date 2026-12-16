@@ -40,11 +40,13 @@ Void Stack and Habibi, Run! are published on Google Play. The four games with lo
 - [Void Stack on Google Play](https://play.google.com/store/apps/details?id=com.oneapps.voidstack): Published Habibi Apps product.
 - [Juha's Bad Day: Habibi, Run! on Google Play](https://play.google.com/store/apps/details?id=com.oneapps.habibirun): Published Habibi Apps product.
 - [Mini Games](https://minigames.habibiapps.com/): ten free, calm browser mini-games by Habibi Apps, playable now with no ads and no sign-up. Details: [minigames.habibiapps.com/llms.txt](https://minigames.habibiapps.com/llms.txt)
+- [Comment Draft](https://habibiapps.com/comment-draft/): Chrome extension that drafts a short comment from the page and puts it in the comment box. It never posts. It is not listed on the Chrome Web Store. Drafting needs a local helper or Chrome’s on-device model.
 
 ## Policies
 
 - [3 Match Latte privacy policy](https://habibiapps.com/lattematch/privacy/): Privacy policy for 3 Match Latte.
 - [What Came First? privacy policy](https://habibiapps.com/what-came-first/privacy/): Privacy policy for What Came First?.
+- [Comment Draft privacy policy](https://habibiapps.com/comment-draft/privacy/): Privacy policy for the Comment Draft Chrome extension.
 
 ## Key facts
 

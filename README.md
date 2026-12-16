@@ -7,7 +7,7 @@ The site showcases released and upcoming products, hosts product pages and priva
 ## What lives here
 
 - Habibi Apps homepage and studio information
-- Product pages for games and apps
+- Product pages for games and apps, including the Comment Draft Chrome extension
 - Privacy and compliance pages
 - Portfolio and testimonials
 - Mobile games / ASO jobs dashboard and daily refresh automation

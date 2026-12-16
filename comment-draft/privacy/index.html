@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Privacy policy for Comment Draft, a Chrome extension by Habibi Apps that drafts a comment and never posts it.">
+  <meta name="theme-color" content="#0b0e10">
+  <meta property="og:title" content="Privacy Policy — Comment Draft | Habibi Apps">
+  <meta property="og:description" content="Privacy policy for Comment Draft, a Chrome extension by Habibi Apps that drafts a comment and never posts it.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://habibiapps.com/comment-draft/privacy/">
+  <meta property="og:site_name" content="Habibi Apps">
+  <meta property="og:image" content="https://habibiapps.com/assets/comment-draft/hero.webp">
+  <title>Privacy Policy — Comment Draft | Habibi Apps</title>
+  <link rel="icon" href="/assets/studio-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+  <style>
+    .doc{width:var(--shell);margin-inline:auto;padding-block:clamp(48px,7vw,90px) clamp(70px,9vw,130px);max-width:820px}
+    .doc h1{font-size:clamp(2.4rem,5vw,4rem);margin-bottom:14px}
+    .doc h2{margin:44px 0 14px;font-size:clamp(1.25rem,2.2vw,1.6rem);font-weight:850;letter-spacing:-.02em}
+    .doc p,.doc li{color:var(--muted);line-height:1.75;font-size:1.02rem}
+    .doc ul{padding-left:20px}
+    .doc a{color:var(--teal);font-weight:700}
+    .updated{color:#f4f1e87a;font-size:.85rem;letter-spacing:.04em}
+    .callout{margin:30px 0;padding:22px 24px;border:1px solid #43c8c552;border-radius:18px;background:#43c8c50f}
+    .callout p{margin:0;color:#f4f1e8d1}
+    .backlink{display:inline-flex;gap:10px;margin-top:50px;font-weight:800;color:var(--cream)}
+    .backlink:hover{color:var(--coral)}
+  </style>
+  <link rel="canonical" href="https://habibiapps.com/comment-draft/privacy/">
+</head>
+<body>
+  <header class="header shell">
+    <a class="brand" href="/">Habibi Apps<span>.com</span></a>
+    <nav aria-label="Main navigation">
+      <a href="/#games">Apps &amp; Games</a><a href="https://minigames.habibiapps.com">Mini Games</a><a href="/services/">Services</a><a href="/about/">About</a><a href="/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="doc">
+    <p class="eyebrow">Comment Draft</p>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Effective date: 16 December 2026</p>
+
+    <div class="callout">
+      <p><strong>The short version:</strong> Comment Draft does not send page text to Habibi Apps.
+      It reads the page only when you click the icon, then sends a trimmed excerpt to a
+      helper on your own computer or to Chrome’s on-device model. It never posts the comment.</p>
+    </div>
+
+    <h2>What the extension reads</h2>
+    <p>
+      When you click the icon beside a text field, Comment Draft reads the page title,
+      the description, the main text nearest the box, any text you selected, and the
+      comment you are answering. On YouTube it also reads the video title, description,
+      and caption text. On X it reads the post, the author’s handle, the thread above it,
+      and image descriptions when the page includes them. It does not keep a history of
+      the pages you visit.
+    </p>
+
+    <h2>Where that text goes</h2>
+    <p>
+      The excerpt goes to the local helper at <code>127.0.0.1</code>, which calls an AI
+      command-line tool you already signed into: Claude Code, Grok CLI, Codex CLI, or
+      Gemini CLI. If you choose Chrome’s on-device model, or the local tool is unavailable
+      and fallback is on, the excerpt stays in Chrome and is handled by that model.
+      Habibi Apps does not receive the page text, the draft, or the comment you post.
+    </p>
+    <p>
+      The helper listens only on your machine and requires the token shown when it starts.
+      Requests without that token are refused.
+    </p>
+
+    <h2>What stays in Chrome</h2>
+    <p>
+      Settings are stored in Chrome sync storage on your Google profile: the tone, which
+      AI tool to use, the helper address, the helper token, whether on-device fallback is
+      on, and the sites where you hid the icon. Chrome may sync those settings across
+      browsers signed into the same profile. We do not operate a server that can read them.
+    </p>
+
+    <h2>Permissions</h2>
+    <ul>
+      <li><strong>Storage</strong>, to remember the settings above.</li>
+      <li><strong>Access to sites you visit</strong>, so the icon can appear beside a comment box. Page text for a draft is gathered when you click the icon.</li>
+      <li><strong>Access to localhost</strong>, so the extension can reach the helper on your computer.</li>
+    </ul>
+
+    <h2>This website</h2>
+    <p>
+      The Comment Draft pages on habibiapps.com are part of the studio website.
+      How that site handles visits is described in the
+      <a href="/privacy/">Habibi Apps privacy notice</a>.
+    </p>
+
+    <h2>Children</h2>
+    <p>
+      Comment Draft is a writing tool for Chrome. It does not create an account, show ads,
+      or collect information for Habibi Apps.
+    </p>
+
+    <h2>Changes</h2>
+    <p>
+      If this policy changes, the updated version will be posted at this address with a new
+      effective date.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      Questions about this policy:
+      <a href="mailto:akour@habibiapps.com">akour@habibiapps.com</a>
+    </p>
+
+    <p class="updated" style="margin-top:40px">
+      This policy applies to the Chrome extension “Comment Draft”.
+    </p>
+
+    <a class="backlink" href="/comment-draft/">Back to Comment Draft <span>→</span></a>
+  </main>
+
+  <footer class="footer shell">
+    <a class="brand" href="/">Habibi Apps<span>.com</span></a>
+    <p>© 2026 Habibi Apps. Mobile products + mobile growth.</p>
+    <div class="footer-links"><a href="/about/">About</a><a href="/services/">Services</a><a href="mailto:akour@habibiapps.com">Contact</a></div>
+  </footer>
+</body>
+</html>
