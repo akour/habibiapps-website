@@ -6,3 +6,4 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 .space-tile .tile-caption{inset:0 0 auto;padding:17px 22px 45px;align-items:start;background:linear-gradient(#101b28bd,transparent)}
 @media(max-width:560px){.site-header nav a{min-height:36px;display:inline-flex;align-items:center}.space-tile .tile-caption{padding:13px 15px 35px}.space-tile .tile-caption strong{font-size:19px}.footer-bottom>div a{padding-block:8px}}
+.site-header nav a{white-space:nowrap}@media(max-width:720px){.site-header{height:auto;min-height:108px;flex-wrap:wrap;padding-block:18px 13px;gap:16px}.site-header nav{width:100%;justify-content:space-between;gap:12px}}@media(max-width:560px){.site-header nav{flex-wrap:wrap;gap:6px 8px}}
