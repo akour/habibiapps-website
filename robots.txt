@@ -5,3 +5,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://habibiapps.com/sitemap.xml
+Sitemap: https://minigames.habibiapps.com/sitemap.xml

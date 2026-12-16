@@ -39,6 +39,7 @@ Void Stack and Habibi, Run! are published on Google Play. The four games with lo
 - [What Came First?](https://habibiapps.com/what-came-first/): Discovery quiz where players choose which of two things came first; designed to play fully offline.
 - [Void Stack on Google Play](https://play.google.com/store/apps/details?id=com.oneapps.voidstack): Published Habibi Apps product.
 - [Juha's Bad Day: Habibi, Run! on Google Play](https://play.google.com/store/apps/details?id=com.oneapps.habibirun): Published Habibi Apps product.
+- [Mini Games](https://minigames.habibiapps.com/): ten free, calm browser mini-games by Habibi Apps, playable now with no ads and no sign-up. Details: [minigames.habibiapps.com/llms.txt](https://minigames.habibiapps.com/llms.txt)
 
 ## Policies
 
