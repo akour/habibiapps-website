@@ -1,57 +1,12 @@
 {
-  "checkedAt": "2026-12-16T12:03:28.012Z",
-  "newJobs": [
-    {
-      "company": "Fibocom",
-      "title": "Product Marketing Manager, Smart Modules",
-      "priority": "High",
-      "category": "general",
-      "source": "LinkedIn",
-      "mode": "remote",
-      "location": "Taipei City, Taiwan",
-      "url": "https://www.linkedin.com/jobs/view/4501893856",
-      "active": true,
-      "discoveredAt": "2026-12-16T12:01:58.958Z",
-      "matchScore": 75,
-      "fit": "Strong",
-      "why": "Profile match: matches product marketing; matches the target seniority; remote matches the work preference.",
-      "lastStatus": 429,
-      "lastChecked": "2026-12-16T12:03:26.747Z",
-      "checkNote": "inconclusive-429",
-      "roleMatch": true,
-      "modeMatch": true,
-      "locationMatch": true
-    },
-    {
-      "company": "Tripledot Studios",
-      "title": "Ad Monetisation Analyst",
-      "priority": "High",
-      "category": "general",
-      "source": "Company careers",
-      "sourceType": "greenhouse",
-      "sourceUrl": "https://job-boards.greenhouse.io/tripledotstudios",
-      "discoverySource": "company-scanner",
-      "mode": "remote",
-      "location": "Remote USA",
-      "url": "https://job-boards.eu.greenhouse.io/tripledotstudios/jobs/5037157101",
-      "active": true,
-      "discoveredAt": "2026-10-31T06:34:18.760Z",
-      "lastChecked": "2026-12-16T12:02:06.225Z",
-      "matchScore": 75,
-      "fit": "Strong",
-      "why": "Profile match: matches monetisation; matches the target seniority; remote matches the work preference.",
-      "lastStatus": 200,
-      "roleMatch": true,
-      "modeMatch": true,
-      "locationMatch": true
-    }
-  ],
+  "checkedAt": "2026-12-17T06:51:59.072Z",
+  "newJobs": [],
   "closedJobs": [],
   "totals": {
-    "active": 1972,
+    "active": 1987,
     "aso": 26,
-    "remote": 1206,
-    "linkedIn": 1148,
-    "companySources": 824
+    "remote": 1215,
+    "linkedIn": 1158,
+    "companySources": 829
   }
 }
