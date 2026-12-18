@@ -19,7 +19,11 @@ a{color:inherit}img{max-width:100%;display:block}h1,h2,h3{font-weight:600;line-h
 .play-wrap{margin:18px 0 8px}
 
 /* ---------- game shell ---------- */
-.cg-bar{display:flex;gap:14px;align-items:center;justify-content:flex-end;margin:0 0 8px;font-size:13px}.cg-tog{display:inline-flex;gap:5px;align-items:center;cursor:pointer}
+.cg-full{position:fixed;inset:0;z-index:1000;background:var(--felt2);padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));display:flex;flex-direction:column;overflow:auto}
+.cg-full .cg-bar{color:#fff}.cg-full .cg-stage{flex:1;display:flex;flex-direction:column}.cg-full .cg-table,.cg-full .cg-intro{flex:1;min-height:0}
+html.cg-noscroll,html.cg-noscroll body{overflow:hidden}
+.game-hero{padding:18px 0 6px}.game-hero h1{font-size:clamp(30px,4vw,48px);margin:0}.game-hero h1 em{font-size:.62em;display:block;margin-top:4px}
+.cg-bar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:flex-end;margin:0 0 8px;font-size:13px}.cg-tog{display:inline-flex;gap:5px;align-items:center;cursor:pointer}
 .cg-btn{font:inherit;font-weight:700;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:99px;padding:9px 16px;cursor:pointer;margin:3px}.cg-btn:hover{background:var(--paper)}.cg-btn.primary{background:var(--coral);border-color:var(--coral);color:#fff}.cg-btn.primary:hover{filter:brightness(1.08)}.cg-btn.small{padding:6px 13px;font-size:13px}.cg-btn.big{font-size:18px;padding:13px 28px}.cg-btn[disabled]{opacity:.4;cursor:default}
 .cg-stage{position:relative}
 .cg-intro{background:radial-gradient(ellipse at 50% 35%,var(--felt),var(--felt2));border-radius:22px;color:#fff;text-align:center;padding:50px 20px;min-height:380px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}.cg-intro p{color:#e7efe9;max-width:560px}.cg-intro-cards{display:flex}.cg-intro-cards .cg-card{--cw:86px;transform:rotate(-8deg)}.cg-intro-cards .cg-card:nth-child(2){transform:rotate(2deg) translateY(-8px);margin-left:-30px}.cg-intro-cards .cg-card:nth-child(3){transform:rotate(11deg);margin-left:-30px}

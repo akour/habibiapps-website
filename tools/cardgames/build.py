@@ -10,7 +10,7 @@ from content import COUNTRIES, GAMES, PREVIEW
 
 BASE = os.environ.get("CARDGAMES_BASE", "https://habibiapps.com/cardgames/")
 ROOT = os.path.join(os.path.dirname(__file__), "..", "..", "cardgames")
-VERSION = "1"
+VERSION = "2"
 GAME_FILES = {"tarneeb": "tarneeb", "trix": "trix", "mendikot": "mendikot", "dou-dizhu": "doudizhu", "spades": "spades",
               "hearts": "hearts", "cangkulan": "cangkulan", "court-piece": "courtpiece", "whot": "whot", "truco": "truco",
               "call-break": "callbreak", "durak": "durak"}
@@ -88,10 +88,10 @@ def build_game(gid):
     if same:
         related += f'<h2>More card games from {e(c["name"])}</h2><div class="game-grid">{"".join(game_tile(x, up) for x in same)}</div>'
     related += f'<h2>Card games from other countries</h2><div class="game-grid">{"".join(game_tile(x, up) for x in others)}</div><p><a href="{up}">See all card games by country ↗</a></p>'
-    body = f'''<section class="hero"><p class="eyebrow">{c["flag"]} Card games from {e(c["name"])}</p>
-<h1>{e(g["title"])}{native}<br><em>{e(g["tagline"])}</em></h1>
-<ul class="facts">{facts}</ul></section>
+    body = f'''<section class="game-hero"><p class="eyebrow">{c["flag"]} Card games from {e(c["name"])}</p>
+<h1>{e(g["title"])}{native} <em>{e(g["tagline"])}</em></h1></section>
 <section class="play-wrap" aria-label="Play {e(g["title"])}"><div data-cardgame="{gid}"><noscript>Turn on JavaScript to play {e(g["title"])} in your browser.</noscript></div></section>
+<ul class="facts">{facts}</ul>
 <article class="article">
 {"".join(f"<p>{e(p)}</p>" for p in g["intro"])}
 <h2>How to play {e(g["title"])}</h2>{ol(g["howto"])}
