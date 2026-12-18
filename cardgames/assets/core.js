@@ -431,7 +431,8 @@
     const save = () => { try { localStorage.setItem('cg-prefs', JSON.stringify(prefs)); } catch (e) { /* ignore */ } };
     root.innerHTML = `<div class="cg-bar"><button type="button" class="cg-btn small" data-a="new">New game</button>
       <label class="cg-tog"><input type="checkbox" data-a="fast" ${prefs.fast ? 'checked' : ''}> Fast</label>
-      <label class="cg-tog"><input type="checkbox" data-a="sound" ${prefs.muted ? '' : 'checked'}> Sound</label></div><div class="cg-stage"></div>`;
+      <label class="cg-tog"><input type="checkbox" data-a="sound" ${prefs.muted ? '' : 'checked'}> Sound</label>
+      <button type="button" class="cg-btn small" data-a="full" aria-pressed="false">⛶ Full screen</button></div><div class="cg-stage"></div>`;
     const stage = root.querySelector('.cg-stage');
     const start = async () => {
       if (T) T.destroy();
@@ -455,6 +456,26 @@
     root.querySelector('[data-a="new"]').onclick = start;
     root.querySelector('[data-a="fast"]').onchange = (e) => { prefs.fast = e.target.checked; save(); if (T) T.speed = prefs.fast ? 2.2 : 1; };
     root.querySelector('[data-a="sound"]').onchange = (e) => { prefs.muted = !e.target.checked; save(); if (T) T.muted = prefs.muted; };
+    // Full screen: the real Fullscreen API where it exists, a fixed full-window mode elsewhere (iPhone Safari).
+    const fullBtn = root.querySelector('[data-a="full"]');
+    const isFull = () => root.classList.contains('cg-full');
+    const setFull = (on) => {
+      root.classList.toggle('cg-full', on);
+      document.documentElement.classList.toggle('cg-noscroll', on);
+      fullBtn.textContent = on ? '✕ Exit full screen' : '⛶ Full screen';
+      fullBtn.setAttribute('aria-pressed', String(on));
+      setTimeout(() => T && !T.dead && T._fit(), 60);
+    };
+    fullBtn.onclick = async () => {
+      if (isFull()) {
+        if (document.fullscreenElement) { try { await document.exitFullscreen(); } catch (e) { /* ignore */ } }
+        setFull(false);
+        return;
+      }
+      setFull(true);
+      if (root.requestFullscreen) { try { await root.requestFullscreen({ navigationUI: 'hide' }); } catch (e) { /* stays in full-window mode */ } }
+    };
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && isFull()) setFull(false); });
     G.addEventListener('resize', () => T && !T.dead && T._fit());
     intro();
   };
