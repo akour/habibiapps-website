@@ -1,0 +1,35 @@
+# Card Games by Country, by Habibi Apps
+
+> Free browser versions of the most popular traditional card game in each country, with rules, scoring, history and FAQ. No ads, no sign-up. Built by Habibi Apps, an independent studio in Jordan.
+
+## Jordan
+- [Tarneeb](https://habibiapps.com/cardgames/jordan/tarneeb/): Play Tarneeb online free against friendly bots. Learn the rules of Jordan's favourite partnership card game: bidding, choosing trump and racing to 41.
+- [Trix](https://habibiapps.com/cardgames/jordan/trix/): Play Trix online free. Learn the rules of the Jordanian card game with five contracts: King of Hearts, Queens, Diamonds, Collections and the Trix layout.
+
+## India
+- [Mendikot](https://habibiapps.com/cardgames/india/mendikot/): Play Mendikot online free. Learn the rules of the Indian partnership card game where you win by capturing the tens and the first player who cannot follow suit sets the trump.
+
+## China
+- [Dou Dizhu](https://habibiapps.com/cardgames/china/dou-dizhu/): Play Dou Dizhu (Fight the Landlord) online free. Learn the rules of China's most popular card game: bidding, combinations, bombs and rockets.
+
+## United States
+- [Spades](https://habibiapps.com/cardgames/united-states/spades/): Play Spades online free against bots. Learn the rules of the American card game: bidding, nil, bags and why spades are always trump.
+- [Hearts](https://habibiapps.com/cardgames/united-states/hearts/): Play Hearts online free. Learn the rules of the classic card game: passing three cards, avoiding hearts and the Queen of Spades, and shooting the moon.
+
+## Indonesia
+- [Cangkulan](https://habibiapps.com/cardgames/indonesia/cangkulan/): Play Cangkulan online free. Learn the rules of the Indonesian card game where you follow suit or dig into the deck, and the first to empty their hand wins.
+
+## Pakistan
+- [Court Piece](https://habibiapps.com/cardgames/pakistan/court-piece/): Play Court Piece (Rung) online free. Learn the rules of the Pakistani card game where the caller picks trump from five cards and the first team to seven tricks wins.
+
+## Nigeria
+- [Whot](https://habibiapps.com/cardgames/nigeria/whot/): Play Whot online free. Learn the rules of Nigeria's favourite card game: match shapes and numbers, Pick Two, Suspension, General Market and calling Whot.
+
+## Brazil
+- [Truco](https://habibiapps.com/cardgames/brazil/truco/): Play Truco Paulista online free. Learn the rules of Brazil's bluffing card game: the vira, manilhas, best of three tricks and calling Truco to raise the stakes.
+
+## Bangladesh
+- [Call Break](https://habibiapps.com/cardgames/bangladesh/call-break/): Play Call Break online free. Learn the rules of the card game from Bangladesh and Nepal: spades are trump, you must beat the trick when you can, and you score your call.
+
+## Russia
+- [Durak](https://habibiapps.com/cardgames/russia/durak/): Play Durak online free. Learn the rules of Russia's most popular card game: attack, defend with higher cards or trumps, and don't be the fool.
