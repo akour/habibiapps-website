@@ -429,10 +429,12 @@
     let T = null;
     const prefs = (() => { try { return JSON.parse(localStorage.getItem('cg-prefs') || '{}'); } catch (e) { return {}; } })();
     const save = () => { try { localStorage.setItem('cg-prefs', JSON.stringify(prefs)); } catch (e) { /* ignore */ } };
+    // The shared Habibi Apps controls (Full screen, Neon Night, Sound) when they have loaded; the old ones otherwise.
+    const shared = !!(G.HB && G.HB.controls);
     root.innerHTML = `<div class="cg-bar"><button type="button" class="cg-btn small" data-a="new">New game</button>
       <label class="cg-tog"><input type="checkbox" data-a="fast" ${prefs.fast ? 'checked' : ''}> Fast</label>
-      <label class="cg-tog"><input type="checkbox" data-a="sound" ${prefs.muted ? '' : 'checked'}> Sound</label>
-      <button type="button" class="cg-btn small" data-a="full" aria-pressed="false">⛶ Full screen</button></div><div class="cg-stage"></div>`;
+      ${shared ? '' : `<label class="cg-tog"><input type="checkbox" data-a="sound" ${prefs.muted ? '' : 'checked'}> Sound</label>
+      <button type="button" class="cg-btn small" data-a="full" aria-pressed="false">⛶ Full screen</button>`}</div><div class="cg-stage"></div>`;
     const stage = root.querySelector('.cg-stage');
     const start = async () => {
       if (T) T.destroy();
@@ -455,6 +457,16 @@
     };
     root.querySelector('[data-a="new"]').onclick = start;
     root.querySelector('[data-a="fast"]').onchange = (e) => { prefs.fast = e.target.checked; save(); if (T) T.speed = prefs.fast ? 2.2 : 1; };
+    if (shared) {
+      G.HB.controls(root.querySelector('.cg-bar'), {
+        full: root,
+        onFull: () => T && !T.dead && T._fit(),
+        sound: { on: !prefs.muted, set: (on) => { prefs.muted = !on; save(); if (T) T.muted = prefs.muted; } },
+      });
+      G.addEventListener('resize', () => T && !T.dead && T._fit());
+      intro();
+      return;
+    }
     root.querySelector('[data-a="sound"]').onchange = (e) => { prefs.muted = !e.target.checked; save(); if (T) T.muted = prefs.muted; };
     // Full screen: the real Fullscreen API where it exists, a fixed full-window mode elsewhere (iPhone Safari).
     const fullBtn = root.querySelector('[data-a="full"]');

@@ -20,6 +20,7 @@ a{color:inherit}img{max-width:100%;display:block}h1,h2,h3{font-weight:600;line-h
 
 /* ---------- game shell ---------- */
 .cg-full{position:fixed;inset:0;z-index:1000;background:var(--felt2);padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));display:flex;flex-direction:column;overflow:auto}
+.hb-full{background:var(--felt2)!important;display:flex;flex-direction:column}.hb-full .cg-bar{color:#fff}.hb-full .cg-stage{flex:1;display:flex;flex-direction:column}.hb-full .cg-table,.hb-full .cg-intro{flex:1;min-height:0}.cg-bar .hb-ctl{justify-content:flex-end}
 .cg-full .cg-bar{color:#fff}.cg-full .cg-stage{flex:1;display:flex;flex-direction:column}.cg-full .cg-table,.cg-full .cg-intro{flex:1;min-height:0}
 html.cg-noscroll,html.cg-noscroll body{overflow:hidden}
 .game-hero{padding:18px 0 6px}.game-hero h1{font-size:clamp(30px,4vw,48px);margin:0}.game-hero h1 em{font-size:.62em;display:block;margin-top:4px}
