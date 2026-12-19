@@ -2,6 +2,7 @@
    and the Neon Night colours for every page (Calm is the site's own look). */
 .site-header{position:relative}
 .site-header .hb-switch{flex:none}
+.site-header nav{align-items:center}
 .hb-switch{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:99px;background:#fffdf8}
 .hb-switch button{min-height:44px;padding:0 14px;border:0;border-radius:99px;background:transparent;color:var(--ink);font:700 13px/1 Arial,Helvetica,sans-serif;cursor:pointer;margin:0;white-space:nowrap}
 .hb-switch button[aria-pressed=true]{background:#202c35;color:#f5f3ec}
@@ -15,6 +16,8 @@
 @media(max-width:760px){.hb-switch button{padding:0 10px;font-size:12px}}
 @media(max-width:560px){
   .site-header .brand{order:0}.site-header .hb-switch{order:1;margin-left:auto}.site-header nav{order:2;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:flex-start!important;gap:16px!important}
+  .hb-switch button{min-height:40px;padding:0 9px;font-size:11px}
+  .site-header nav{align-items:center}
   .site-header nav::-webkit-scrollbar{display:none}.site-header nav>a,.site-header nav>details{flex:none}
 }
 
