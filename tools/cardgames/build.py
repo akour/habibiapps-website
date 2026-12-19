@@ -44,11 +44,13 @@ def page(*, title, desc, path, depth, body, ld, crumbs):
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{canon}"><meta property="og:site_name" content="Habibi Apps"><meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="{up}assets/cg.css?v={VERSION}">
 <script type="application/ld+json">{json.dumps(graph, ensure_ascii=False)}</script>
+<script defer src="/assets/signup.js" data-site="habibiapps"></script>
 </head><body id="top"><a class="skip" href="#main">Skip to content</a>
 <div class="wrap"><header class="site-header"><a class="brand" href="https://habibiapps.com/" aria-label="Habibi Apps home"><span class="brand-symbol" aria-hidden="true">h<span>↗</span></span>habibi<span class="brand-light">apps</span></a>
 <nav aria-label="Main navigation"><a href="https://habibiapps.com/#games">Our games</a><a href="https://minigames.habibiapps.com">Mini Games</a><a href="{up}" aria-current="page">Card Games</a><a href="https://habibiapps.com/services/">Growth studio</a><a href="https://habibiapps.com/about/">About</a></nav></header>
 <p class="crumbs">{crumb_html}</p>
 <main id="main">{body}</main>
+<div data-habibi-signup data-topic="games"></div>
 <footer class="site-footer"><div><a href="{up}">Card games by country</a>{"".join(f'<a href="{up}{c["slug"]}/">{e(c["name"])}</a>' for c in COUNTRIES)}</div><div>© 2026 Habibi Apps · Made in Jordan, for everywhere · <a href="https://habibiapps.com/privacy/">Privacy</a></div></footer></div>
 </body></html>
 '''
