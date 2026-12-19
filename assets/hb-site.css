@@ -32,3 +32,6 @@ html.neon{--paper:#12112a;--ink:#f3f0ff;--muted:#bcb7e3;--coral:#ff7ab6;--line:#
 .neon .minds{background:#241732}
 .neon .tile,.neon .facts li,.neon .cg-btn{background:#1d1b3f;color:var(--ink)}
 .neon .cg-btn:hover{background:#28255b}
+.neon .growth-panel{color:#f3f0ff}
+.neon .button.light{background:#f3f0ff;color:#12112a}
+.neon .button.light:hover{background:#ff7ab6}
