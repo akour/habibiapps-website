@@ -26,7 +26,7 @@ def run(root, ar_paths=None):
     top = rel.split('/')[0]
     section = {"about":"about","services":"services","cardgames":"cards"}.get(top, "")
     current = f"{H}/{top}/" if top in GAMEPAGES else ""
-    hd = header(current, section, H + '/ar' + url_of(rel) if url_of(rel) in ar_paths else '')
+    hd = header(current, section, (H + '/ar/' if rel == '404.html' else H + '/ar' + url_of(rel)) if url_of(rel) in ar_paths else '')
     if top == 'cardgames':
         more = '<nav class="hb-foot-more" aria-label="Card games by country"><a href="https://habibiapps.com/cardgames/">Card games by country:</a>' + ''.join(
             f'<a href="https://habibiapps.com/cardgames/{s_}/">{n_}</a>' for s_, n_ in COUNTRIES) + '</nav>'

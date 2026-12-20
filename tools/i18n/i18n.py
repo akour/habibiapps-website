@@ -18,25 +18,30 @@ ar.json, then build.
 import json, re, sys, copy, pathlib, html as htmlmod
 from bs4 import BeautifulSoup, NavigableString, Tag, Comment
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
+import os
 HERE = pathlib.Path(__file__).resolve().parent
-H = "https://habibiapps.com"
+# Default: habibiapps.com (this repo). Mini Games and Shard Fall are built sites: point I18N_ROOT at the
+# unpacked site, I18N_HOST at its address and I18N_PAGES at a JSON list of its pages (see README).
+ROOT = pathlib.Path(os.environ.get("I18N_ROOT") or pathlib.Path(__file__).resolve().parents[2])
+H = os.environ.get("I18N_HOST", "https://habibiapps.com")
+OTHER_SITE = "I18N_ROOT" in os.environ
 DICT = HERE / "ar.json"
 TODO = HERE / "todo.json"
 
 # English pages (repo paths) that have an Arabic copy at ar/<path>.
-PAGES = [
+PAGES = json.loads(pathlib.Path(os.environ["I18N_PAGES"]).read_text()) if os.environ.get("I18N_PAGES") else [
     "index.html", "about/index.html", "services/index.html", "case-studies/index.html",
     "testimonials/index.html", "ahmed-akour/index.html", "privacy/index.html", "404.html",
     "habibihorde/index.html", "mosaicdrop/index.html", "balanceblast/index.html",
     "lattematch/index.html", "what-came-first/index.html", "comment-draft/index.html",
 ]
 EXTRA = HERE / "pages-extra.json"  # more pages (Card Games) added by later batches
-if EXTRA.exists():
+if EXTRA.exists() and not os.environ.get("I18N_PAGES"):
     PAGES += json.loads(EXTRA.read_text())
 
-# Other sites that have an Arabic home at /ar/ (links from Arabic pages go there).
-AR_SITES = json.loads((HERE / "ar-sites.json").read_text()) if (HERE / "ar-sites.json").exists() else []
+# Pages with an Arabic copy on each Habibi Apps site, so links between sites go to Arabic pages too.
+SITES_FILE = HERE / "sites.json"
+SITES = json.loads(SITES_FILE.read_text()) if SITES_FILE.exists() else {}
 
 INLINE = {"a", "abbr", "b", "bdi", "bdo", "br", "cite", "code", "data", "dfn", "em", "i", "img", "kbd", "mark",
           "q", "s", "samp", "small", "span", "strong", "sub", "sup", "time", "u", "var", "wbr", "svg", "picture", "source"}
@@ -258,20 +263,17 @@ def extract():
 # ---------- links ----------
 
 def ar_url_for(href, ar_paths):
-    """English link -> Arabic link when an Arabic page exists, else unchanged."""
-    m = re.match(r"^(https://habibiapps\.com)?(/[^#?]*)?([?#].*)?$", href or "")
-    if m and (m.group(1) or (href or "").startswith("/")):
-        p = m.group(2) or "/"
-        if p.startswith("/ar/") or p.startswith("/assets/") or "." in p.rsplit("/", 1)[-1]:
-            return href
-        if p in ar_paths:
-            return f"{H}/ar{p}{m.group(3) or ''}"
+    """English link -> Arabic link when that page has an Arabic copy (on this site or another), else unchanged."""
+    m = re.match(r"^(https://[a-z0-9.-]+)?(/[^#?]*)?([?#].*)?$", href or "")
+    if not m or not (m.group(1) or (href or "").startswith("/")):
         return href
-    for site in AR_SITES:  # e.g. https://minigames.habibiapps.com/
-        if href and href.startswith(site):
-            rest = href[len(site):]
-            if not rest.startswith("ar/"):
-                return site + "ar/" + rest
+    host = m.group(1) or H
+    p = m.group(2) or "/"
+    if p.startswith("/ar/") or p == "/ar" or p.startswith("/assets/") or "." in p.rsplit("/", 1)[-1]:
+        return href
+    paths = ar_paths if host == H else set(SITES.get(host, []))
+    if p in paths and p != "/404":
+        return f"{host}/ar{p}{m.group(3) or ''}"
     return href
 
 
@@ -321,19 +323,25 @@ def build():
     ar_paths = {path_url(r) for r in PAGES}
     LD_AR_PATHS.update(ar_paths)
     # 1. stamp English pages (shared header with the language switch)
-    sys.path.insert(0, str(ROOT / "tools" / "site-shell"))
-    import stamp  # noqa: stamps header/footer, switch only where an Arabic copy exists
-    stamp.run(ROOT, ar_paths)
+    if not OTHER_SITE:
+        sys.path.insert(0, str(ROOT / "tools" / "site-shell"))
+        import stamp  # noqa: stamps header/footer, switch only where an Arabic copy exists
+        stamp.run(ROOT, ar_paths)
     missing = {}
     for rel in PAGES:
         en_url = H + path_url(rel)
         ar_url = H + "/ar" + path_url(rel)
+        if rel == "404.html":  # served at any missing address: switch goes home, no hreflang
+            en_url, ar_url = H + "/", H + "/ar/"
         # English page: hreflang + language cookie boot
         src = (ROOT / rel).read_text()
-        src = re.sub(r'<link rel="alternate" hreflang="[^"]+" href="[^"]*"/?>', "", src)
-        src = re.sub(r"<script>\(function\(\)\{try\{var m=document\.cookie\.match\(/\(\?:\^\|;\\s\*\)hb-lang=.*?</script>", "", src)
-        tags = "".join(f'<link rel="alternate" hreflang="{hl}" href="{u}">' for hl, u in (("en", en_url), ("ar", ar_url), ("x-default", en_url)))
-        src = src.replace("</head>", tags + LANG_BOOT + "</head>", 1)
+        if rel == "404.html":
+            src = re.sub(r'<link rel="alternate" hreflang="[^"]+" href="[^"]*"/?>', "", src)
+        else:
+          src = re.sub(r'<link rel="alternate" hreflang="[^"]+" href="[^"]*"/?>', "", src)
+          src = re.sub(r"<script>\(function\(\)\{try\{var m=document\.cookie\.match\(/\(\?:\^\|;\\s\*\)hb-lang=.*?</script>", "", src)
+          tags = "".join(f'<link rel="alternate" hreflang="{hl}" href="{u}">' for hl, u in (("en", en_url), ("ar", ar_url), ("x-default", en_url)))
+          src = src.replace("</head>", tags + LANG_BOOT + "</head>", 1)
         (ROOT / rel).write_text(src)
         # Arabic page
         soup = load(rel)
@@ -394,7 +402,10 @@ def build():
         TODO.write_text(json.dumps(missing, ensure_ascii=False, indent=1))
         n = sum(len(v) for v in missing.values())
         sys.exit(f"build stopped: {n} segments without Arabic in {list(missing)} (see todo.json)")
-    sitemap(ar_paths)
+    SITES[H] = sorted(p for p in ar_paths if p != "/404")
+    SITES_FILE.write_text(json.dumps(SITES, indent=0))
+    if not OTHER_SITE:
+        sitemap(ar_paths)
     print(f"built {len(PAGES)} Arabic pages")
 
 
