@@ -170,6 +170,9 @@ def ld_walk(obj, fn, keep=False):
     return obj
 
 
+LD_AR_PATHS = set()
+
+
 def ld_urls(obj, en_url, ar_url, keep=False):
     """Point the page's own nodes (WebPage, breadcrumbs...) at the Arabic URL; Organization/Person stay."""
     if isinstance(obj, list):
@@ -182,6 +185,8 @@ def ld_urls(obj, en_url, ar_url, keep=False):
         for k, v in obj.items():
             if not k2 and k in ("url", "@id", "item", "mainEntityOfPage") and isinstance(v, str) and (v == en_url or v.startswith(en_url + "#")):
                 out[k] = ar_url + v[len(en_url):]
+            elif not k2 and k in ("url", "item") and isinstance(v, str) and v.startswith(H + "/") and LD_AR_PATHS:
+                out[k] = ar_url_for(v, LD_AR_PATHS)
             else:
                 out[k] = ld_urls(v, en_url, ar_url, k2)
         if not k2 and types & {"WebPage", "AboutPage", "ProfilePage", "CollectionPage", "FAQPage", "ContactPage", "WebSite"}:
@@ -270,6 +275,15 @@ def ar_url_for(href, ar_paths):
     return href
 
 
+def absolute(u, base):
+    """A relative link on the English page, made absolute so it still works one folder deeper under /ar/."""
+    if not u or re.match(r"^([a-z][a-z0-9+.-]*:|//|/|#)", u, re.I):
+        return u
+    from urllib.parse import urljoin
+    full = urljoin(base, u)
+    return full[len(H):] if full.startswith(H + "/") else full
+
+
 LANG_BOOT = ("<script>(function(){try{var m=document.cookie.match(/(?:^|;\\s*)hb-lang=(ar|en)/);"
              "if(!m||m[1]===document.documentElement.lang)return;"
              "var l=document.querySelector('link[rel=alternate][hreflang='+m[1]+']');"
@@ -305,6 +319,7 @@ def lang_switch(soup, to, href):
 def build():
     d = json.loads(DICT.read_text())
     ar_paths = {path_url(r) for r in PAGES}
+    LD_AR_PATHS.update(ar_paths)
     # 1. stamp English pages (shared header with the language switch)
     sys.path.insert(0, str(ROOT / "tools" / "site-shell"))
     import stamp  # noqa: stamps header/footer, switch only where an Arabic copy exists
@@ -357,12 +372,20 @@ def build():
         for s in soup.find_all("script", type="application/ld+json"):
             s.string.replace_with(json.dumps(ld_urls(json.loads(s.string), en_url, ar_url), ensure_ascii=False, separators=(",", ":")))
         for a in soup.find_all(["a", "link"], href=True):
-            if a.name == "link" and a.get("rel") and ("canonical" in a["rel"] or "alternate" in a["rel"] or "stylesheet" in a["rel"]):
+            if a.name == "link" and a.get("rel") and ("canonical" in a["rel"] or "alternate" in a["rel"]):
                 continue
-            a["href"] = ar_url_for(a["href"], ar_paths)
+            a["href"] = ar_url_for(absolute(a["href"], en_url), ar_paths)
+        for el in soup.find_all(["script", "img", "source", "iframe", "audio", "video"], src=True):
+            el["src"] = absolute(el["src"], en_url)
+        for el in soup.find_all(["img", "source"], srcset=True):
+            el["srcset"] = ", ".join(" ".join([absolute(x.split()[0], en_url)] + x.split()[1:]) for x in el["srcset"].split(","))
         for f in soup.find_all("form", action=True):
             f["action"] = ar_url_for(f["action"], ar_paths)
-        soup.head.append(soup.new_tag("link", rel="stylesheet", href="/assets/hb-ar.css?v=2"))
+        core = soup.find("script", src=re.compile(r"/cardgames/assets/core\.js"))
+        if core:  # card games: Arabic game text (cardgames/assets/ar.js) loads before the engine
+            core["src"] = re.sub(r"\?v=\d+", "", core["src"]) + "?v=5"
+            core.insert_before(soup.new_tag("script", src="/cardgames/assets/ar.js?v=1", defer=""))
+        soup.head.append(soup.new_tag("link", rel="stylesheet", href="/assets/hb-ar.css?v=3"))
         lang_switch(soup, "en", en_url)
         out = ROOT / ar_rel(rel)
         out.parent.mkdir(parents=True, exist_ok=True)

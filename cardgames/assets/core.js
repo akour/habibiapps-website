@@ -57,6 +57,9 @@
     return best;
   };
   /* 'You call' vs 'Wei calls' */
+  // Arabic pages load ar.js first; TR translates shown text there and changes nothing elsewhere.
+  const TR = (s) => (window.CG_AR ? window.CG_AR.tr(s) : s);
+  CG.tr = TR;
   CG.v = (T, p, verb, you) => (p === T.human ? `You ${you || verb.replace(/s$/, '')}` : `${T.names[p]} ${verb}`);
   CG.range = (a, b) => { const r = []; for (let i = a; i <= b; i++) r.push(i); return r; };
 
@@ -242,13 +245,13 @@
     isHuman(p) { return p === this.human; }
     _build() {
       const seatHTML = this.seats
-        .map((pos, i) => (i === this.human ? '' : `<div class="cg-seat pos-${pos}" data-p="${i}"><div class="cg-mini"></div><div class="cg-name">${this.names[i]} <span class="cg-badge"></span></div></div>`))
+        .map((pos, i) => (i === this.human ? '' : `<div class="cg-seat pos-${pos}" data-p="${i}"><div class="cg-mini"></div><div class="cg-name">${TR(this.names[i])} <span class="cg-badge"></span></div></div>`))
         .join('');
       this.root.innerHTML = `<div class="cg-table seats-${this.n}">
         <div class="cg-side"></div><div class="cg-scores"></div>
         ${seatHTML}
         <div class="cg-center"><div class="cg-trick"></div><div class="cg-zone"></div></div>
-        <div class="cg-me"><div class="cg-name">${this.names[0]} <span class="cg-badge" data-p="0"></span></div>
+        <div class="cg-me"><div class="cg-name">${TR(this.names[0])} <span class="cg-badge" data-p="0"></span></div>
           <div class="cg-msg" aria-live="polite"></div>
           <div class="cg-hand"></div><div class="cg-actions"></div></div>
         <div class="cg-modal" hidden><div class="cg-modal-box"></div></div>
@@ -290,14 +293,14 @@
       const ov = cards > 1 ? Math.min(6, (w - cw) / (cards - 1) - cw) : 0;
       this.el.hand.style.setProperty('--ov', ov + 'px');
     }
-    msg(t) { if (!this.dead) this.el.msgEl.innerHTML = t || ''; }
-    side(html) { if (!this.dead) this.el.side.innerHTML = html || ''; }
-    scores(html) { if (!this.dead) this.el.scores.innerHTML = html || ''; }
+    msg(t) { if (!this.dead) this.el.msgEl.innerHTML = TR(t || ''); }
+    side(html) { if (!this.dead) this.el.side.innerHTML = TR(html || ''); }
+    scores(html) { if (!this.dead) this.el.scores.innerHTML = TR(html || ''); }
     zone(html) { if (!this.dead) this.el.zone.innerHTML = html || ''; }
     badge(p, t) {
       if (this.dead) return;
       const el = p === this.human ? this.root.querySelector('.cg-me .cg-badge') : this.seatEl(p).querySelector('.cg-badge');
-      el.textContent = t || '';
+      el.textContent = TR(t || '');
     }
     clearBadges() { for (let p = 0; p < this.n; p++) this.badge(p, ''); }
     turn(p) {
@@ -347,7 +350,7 @@
       return this._choice(spec);
     }
     _buttons(list, onClick) {
-      this.el.actions.innerHTML = list.map((b, i) => `<button type="button" class="cg-btn${b.primary ? ' primary' : ''}" data-i="${i}" ${b.disabled ? 'disabled' : ''}>${b.label}</button>`).join('');
+      this.el.actions.innerHTML = list.map((b, i) => `<button type="button" class="cg-btn${b.primary ? ' primary' : ''}" data-i="${i}" ${b.disabled ? 'disabled' : ''}>${TR(b.label)}</button>`).join('');
       this.el.actions.querySelectorAll('button').forEach((btn) => btn.addEventListener('click', () => onClick(list[+btn.dataset.i])));
     }
     _clearActions() { this.el.actions.innerHTML = ''; }
@@ -414,7 +417,7 @@
     summary(title, html, btn = 'Continue') {
       this._alive();
       return new Promise((res) => {
-        this.el.box.innerHTML = `<h3>${title}</h3><div class="cg-sum">${html}</div><button type="button" class="cg-btn primary">${btn}</button>`;
+        this.el.box.innerHTML = `<h3>${TR(title)}</h3><div class="cg-sum">${TR(html)}</div><button type="button" class="cg-btn primary">${TR(btn)}</button>`;
         this.el.modal.hidden = false;
         this.el.box.querySelector('button').onclick = () => { this.el.modal.hidden = true; res(); };
       });
@@ -473,10 +476,10 @@
     const save = () => { try { localStorage.setItem('cg-prefs', JSON.stringify(prefs)); } catch (e) { /* ignore */ } };
     // The shared Habibi Apps controls (Full screen, Neon Night, Music, Sound) when they have loaded; the old ones otherwise.
     const shared = !!(G.HB && G.HB.controls);
-    root.innerHTML = `<div class="cg-bar"><button type="button" class="cg-btn small" data-a="new">New game</button>
-      <label class="cg-tog"><input type="checkbox" data-a="fast" ${prefs.fast ? 'checked' : ''}> Fast</label>
-      ${shared ? '' : `<label class="cg-tog"><input type="checkbox" data-a="sound" ${prefs.muted ? '' : 'checked'}> Sound</label>
-      <button type="button" class="cg-btn small" data-a="full" aria-pressed="false">⛶ Full screen</button>`}</div><div class="cg-stage"></div>`;
+    root.innerHTML = `<div class="cg-bar"><button type="button" class="cg-btn small" data-a="new">${TR('New game')}</button>
+      <label class="cg-tog"><input type="checkbox" data-a="fast" ${prefs.fast ? 'checked' : ''}> ${TR('Fast')}</label>
+      ${shared ? '' : `<label class="cg-tog"><input type="checkbox" data-a="sound" ${prefs.muted ? '' : 'checked'}> ${TR('Sound')}</label>
+      <button type="button" class="cg-btn small" data-a="full" aria-pressed="false">${TR('⛶ Full screen')}</button>`}</div><div class="cg-stage"></div>`;
     const stage = root.querySelector('.cg-stage');
     const start = async () => {
       if (shared && prefs.music !== false) CG.music.start();
@@ -495,7 +498,7 @@
     };
     const intro = () => {
       stage.innerHTML = `<div class="cg-intro"><div class="cg-intro-cards">${CG.cardHTML({ s: 'S', r: 14, id: 'x1' })}${CG.cardHTML({ s: 'H', r: 13, id: 'x2' })}${CG.cardHTML(null, { back: true })}</div>
-        <p>${game.blurb || ''}</p><button type="button" class="cg-btn primary big">Play ${game.title}</button></div>`;
+        <p>${TR(game.blurb || '')}</p><button type="button" class="cg-btn primary big">${TR(`Play ${game.title}`)}</button></div>`;
       stage.querySelector('button').onclick = start;
     };
     root.querySelector('[data-a="new"]').onclick = start;
@@ -518,7 +521,7 @@
     const setFull = (on) => {
       root.classList.toggle('cg-full', on);
       document.documentElement.classList.toggle('cg-noscroll', on);
-      fullBtn.textContent = on ? '✕ Exit full screen' : '⛶ Full screen';
+      fullBtn.textContent = TR(on ? '✕ Exit full screen' : '⛶ Full screen');
       fullBtn.setAttribute('aria-pressed', String(on));
       setTimeout(() => T && !T.dead && T._fit(), 60);
     };

@@ -36,3 +36,10 @@
 [dir=rtl] a[href^="mailto:"]{unicode-bidi:plaintext}
 /* RTL: decorations that sit past the edge must not make the page scroll sideways */
 html[dir=rtl],[dir=rtl] body{overflow-x:clip}
+/* Card Games: the table, hands and cards keep their left-to-right layout; the words on it read right to left */
+[dir=rtl] .cg-stage,[dir=rtl] .cg-table,[dir=rtl] .cg-row,[dir=rtl] .cg-hand,[dir=rtl] .cg-fan,[dir=rtl] .cg-card,[dir=rtl] .mini-cards,[dir=rtl] .cg-intro-cards,[dir=rtl] .cg-trick{direction:ltr}
+[dir=rtl] .cg-msg,[dir=rtl] .cg-side,[dir=rtl] .cg-scores,[dir=rtl] .cg-name,[dir=rtl] .cg-modal-box,[dir=rtl] .cg-intro p,[dir=rtl] .cg-actions,[dir=rtl] .cg-bar,[dir=rtl] .cg-zone{direction:rtl}
+[dir=rtl] .cg-score th,[dir=rtl] .cg-score td{text-align:right}
+[dir=rtl] .cg-badge{margin-left:0;margin-right:4px}
+[dir=rtl] .article ol,[dir=rtl] .article ul{padding-left:0;padding-right:1.3em}
+[dir=rtl] .cg-card,[dir=rtl] .cg-card *{font-family:Arial,Helvetica,sans-serif}
