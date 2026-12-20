@@ -66,7 +66,7 @@
 .hs-signup .hs-status{margin:10px 0 0;font-size:14px;font-weight:600;min-height:1.4em;color:var(--_fg)}
 .hs-signup .hs-status[data-tone=error]{color:var(--_accent)}
 .hs-signup .hs-done{font-size:18px;font-weight:600;color:var(--_fg);margin:0}
-.hs-signup .hs-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.hs-signup .hs-hp{position:absolute!important;left:0!important;top:0!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
 .hs-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:760px){.hs-signup{grid-template-columns:1fr}}
 @media(max-width:420px){.hs-signup .hs-row{flex-direction:column}.hs-signup button{width:100%}}`;
