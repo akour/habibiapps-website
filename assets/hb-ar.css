@@ -34,3 +34,5 @@
 [dir=rtl] .nav-contact span{margin-left:0;margin-right:6px}
 /* Numbers, emails and web addresses inside Arabic text */
 [dir=rtl] a[href^="mailto:"]{unicode-bidi:plaintext}
+/* RTL: decorations that sit past the edge must not make the page scroll sideways */
+html[dir=rtl],[dir=rtl] body{overflow-x:clip}

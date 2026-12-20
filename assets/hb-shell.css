@@ -45,6 +45,7 @@
   .hb-nav{order:3;width:100%;flex-wrap:wrap;gap:4px 24px}
 }
 /* Phones: logo, look switch and a Menu button that opens the full list */
+@media(max-width:560px){.hb-lang{padding:0 10px;font-size:13px}}
 @media(max-width:720px){
   .hb-head-in{gap:12px;padding:12px 0}
   .hb-brand{font-size:23px}.hb-mark{width:32px;height:32px;margin-right:8px}

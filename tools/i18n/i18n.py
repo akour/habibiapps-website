@@ -219,7 +219,7 @@ def segments(soup):
             continue
         for a in ATTRS:
             v = el.get(a)
-            if isinstance(v, str) and LATIN.search(v) and el.name not in SKIP:
+            if isinstance(v, str) and LATIN.search(v) and el.name not in ("script", "style", "svg"):
                 out.append((norm(v), lambda val, el=el, a=a: el.__setitem__(a, val)))
         if el.name == "input" and el.get("type") in ("submit", "button") and el.get("value"):
             out.append((norm(el["value"]), lambda val, el=el: el.__setitem__("value", val)))
@@ -362,7 +362,7 @@ def build():
             a["href"] = ar_url_for(a["href"], ar_paths)
         for f in soup.find_all("form", action=True):
             f["action"] = ar_url_for(f["action"], ar_paths)
-        soup.head.append(soup.new_tag("link", rel="stylesheet", href="/assets/hb-ar.css?v=1"))
+        soup.head.append(soup.new_tag("link", rel="stylesheet", href="/assets/hb-ar.css?v=2"))
         lang_switch(soup, "en", en_url)
         out = ROOT / ar_rel(rel)
         out.parent.mkdir(parents=True, exist_ok=True)
