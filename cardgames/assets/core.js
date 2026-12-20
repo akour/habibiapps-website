@@ -423,13 +423,55 @@
   }
   CG.Table = Table;
 
+  /* Soft background music for the card tables: slow, quiet chords made in the browser
+     (no audio files). Starts only after a tap, pauses while the tab is hidden. */
+  CG.music = (() => {
+    const CH = [[220, 277.18, 329.63], [196, 246.94, 293.66], [174.61, 220, 261.63], [196, 246.94, 329.63]];
+    let ac = null, bus = null, timer = 0, on = false, i = 0;
+    const chord = () => {
+      if (!ac || document.hidden) return;
+      const t = ac.currentTime;
+      CH[i++ % CH.length].forEach((f, k) => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = k ? 'sine' : 'triangle';
+        o.frequency.value = k ? f : f / 2;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(k ? 0.014 : 0.02, t + 1.4);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 4.6);
+        o.connect(g).connect(bus);
+        o.start(t);
+        o.stop(t + 4.7);
+      });
+    };
+    return {
+      get on() { return on; },
+      start() {
+        if (on) return;
+        try {
+          ac = CG._ac = CG._ac || new (G.AudioContext || G.webkitAudioContext)();
+          if (ac.state === 'suspended') ac.resume();
+          if (!bus) {
+            bus = ac.createBiquadFilter();
+            bus.type = 'lowpass';
+            bus.frequency.value = 1400;
+            bus.connect(ac.destination);
+          }
+          on = true;
+          chord();
+          timer = setInterval(chord, 4000);
+        } catch (e) { /* audio is optional */ }
+      },
+      stop() { on = false; clearInterval(timer); },
+    };
+  })();
+
   /* Mounts a game into a page element with start / new game controls. */
   CG.mount = (root, id) => {
     const game = CG.games[id];
     let T = null;
     const prefs = (() => { try { return JSON.parse(localStorage.getItem('cg-prefs') || '{}'); } catch (e) { return {}; } })();
     const save = () => { try { localStorage.setItem('cg-prefs', JSON.stringify(prefs)); } catch (e) { /* ignore */ } };
-    // The shared Habibi Apps controls (Full screen, Neon Night, Sound) when they have loaded; the old ones otherwise.
+    // The shared Habibi Apps controls (Full screen, Neon Night, Music, Sound) when they have loaded; the old ones otherwise.
     const shared = !!(G.HB && G.HB.controls);
     root.innerHTML = `<div class="cg-bar"><button type="button" class="cg-btn small" data-a="new">New game</button>
       <label class="cg-tog"><input type="checkbox" data-a="fast" ${prefs.fast ? 'checked' : ''}> Fast</label>
@@ -437,6 +479,7 @@
       <button type="button" class="cg-btn small" data-a="full" aria-pressed="false">⛶ Full screen</button>`}</div><div class="cg-stage"></div>`;
     const stage = root.querySelector('.cg-stage');
     const start = async () => {
+      if (shared && prefs.music !== false) CG.music.start();
       if (T) T.destroy();
       T = new Table(stage, game, { speed: prefs.fast ? 2.2 : 1, muted: !!prefs.muted });
       const me = T;
@@ -461,6 +504,7 @@
       G.HB.controls(root.querySelector('.cg-bar'), {
         full: root,
         onFull: () => T && !T.dead && T._fit(),
+        music: { on: prefs.music !== false, set: (on) => { prefs.music = on; save(); if (on) CG.music.start(); else CG.music.stop(); } },
         sound: { on: !prefs.muted, set: (on) => { prefs.muted = !on; save(); if (T) T.muted = prefs.muted; } },
       });
       G.addEventListener('resize', () => T && !T.dead && T._fit());

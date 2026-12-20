@@ -14,16 +14,6 @@
 .nav-games .nav-menu{position:absolute;z-index:60;top:100%;left:0;display:none}
 .nav-games[open] .nav-menu{display:flex}
 @media(max-width:760px){.hb-switch button{padding:0 10px;font-size:12px}}
-@media(max-width:1180px){
-  .site-header{flex-wrap:wrap;height:auto!important;min-height:0!important;padding-top:14px!important;padding-bottom:6px!important;row-gap:6px!important}
-  .site-header .brand{order:0}.site-header .hb-switch{order:1;margin-left:auto}
-  .site-header nav{order:2;width:100%;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;justify-content:flex-start!important;gap:22px!important}
-  .site-header nav::-webkit-scrollbar{display:none}.site-header nav>a,.site-header nav>details{flex:none}
-}
-@media(max-width:560px){
-  .site-header .hb-switch button{padding:0 9px;font-size:11px}
-  .site-header nav{gap:16px!important}
-}
 /* Neon Night */
 html.neon{--paper:#12112a;--ink:#f3f0ff;--muted:#bcb7e3;--coral:#ff7ab6;--line:#363262;--dark:#0b0a1d;--felt:#1b4f3d;--felt2:#0c2e22;color-scheme:dark}
 .neon body{background:var(--paper);color:var(--ink)}
@@ -41,3 +31,8 @@ html.neon{--paper:#12112a;--ink:#f3f0ff;--muted:#bcb7e3;--coral:#ff7ab6;--line:#
 .neon .growth-panel{color:#f3f0ff}
 .neon .button.light{background:#f3f0ff;color:#12112a}
 .neon .button.light:hover{background:#ff7ab6}
+/* "Hear from the studio" and other signup boxes in Neon Night */
+.neon .hs-signup{--hs-bg:#1d1b3f;--hs-fg:#f3f0ff;--hs-muted:#bcb7e3;--hs-accent:#ff7ab6;--hs-line:#3a3670;--hs-field:#12112a;--hs-button:#ff7ab6;--hs-button-fg:#12112a}
+html.neon .hs-signup input[type=email]{color:#f3f0ff}
+/* "MADE TO play." sticker: ink text on gold in both looks */
+.play-stamp,.neon .play-stamp{color:#202c35}

@@ -67,7 +67,11 @@
     if (slot.dataset.hsReady) return;
     slot.dataset.hsReady = "1";
     const topic = COPY[slot.dataset.topic] ? slot.dataset.topic : "studio";
-    const copy = COPY[topic];
+    // A page can reword the box (data-eyebrow, data-title, data-body) and keep the same topic.
+    const copy = Object.assign({}, COPY[topic]);
+    if (slot.dataset.eyebrow) copy.eyebrow = slot.dataset.eyebrow;
+    if (slot.dataset.title) copy.title = slot.dataset.title;
+    if (slot.dataset.body) copy.body = slot.dataset.body;
     const id = `hs-email-${++count}`;
     const section = document.createElement("section");
     section.className = "hs-signup";

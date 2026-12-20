@@ -21,8 +21,17 @@ canvas{display:block}
 button{font:inherit;cursor:pointer;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+#hbbar{position:fixed;z-index:30;top:0;left:0;right:0;display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;pointer-events:none}
+body:has(#ov:not([hidden])) #hbbar{display:flex}
+#hbbar>*{pointer-events:auto}
+#hbbar .hb-back{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;background:rgba(43,29,92,.78);color:#fff;font:800 14px/1 Nunito,system-ui,sans-serif;text-decoration:none}
+#hbbar .hb-back:focus-visible{outline:3px solid #fff;outline-offset:3px}
+body.hb-full{padding:0!important;background:#f8dcae!important}
+@media(max-width:480px){#hbbar .hb-back{padding:0 12px}}
+</style>
 </head>
-<body>
+<body><div id="hbbar"><a class="hb-back" href="/habibihorde/">‹ Habibi Horde</a><div id="hbctl"></div></div>
 <style>
 #hud{position:fixed;inset:0 0 auto 0;padding:10px 12px;display:flex;align-items:center;gap:8px;pointer-events:none;text-shadow:0 2px 0 rgba(0,0,0,.25)}
 .pill{background:rgba(43,29,92,.72);border-radius:999px;padding:6px 12px;font-weight:900;font-size:14px;white-space:nowrap;display:flex;align-items:center;gap:6px}
@@ -1136,6 +1145,16 @@ function start() {
   menuScreen(); loop();
 }
 Promise.race([document.fonts ? document.fonts.load('120px "Lilita One"') : Promise.resolve(), new Promise(r => setTimeout(r, 1800))]).catch(() => {}).then(start);
+// The shared Habibi Apps control row (Full screen, Neon Night, Music, Sound) on the menus, in step with the in-game buttons.
+if (!/[?&]app=1/.test(location.search)) import('/assets/hb-controls.js').then(({ controls }) => {
+  const c = controls(document.getElementById('hbctl'), {
+    full: document.body,
+    music: { on: musicOn, set: (on) => { initAudio(); musicOn = on; setGains(); } },
+    sound: { on: sfxOn, set: (on) => { initAudio(); sfxOn = on; setGains(); } },
+  });
+  ['musBtn', 'sfxBtn', 'card'].forEach((id) => document.getElementById(id).addEventListener('click', () => setTimeout(() => { c.setMusic(musicOn); c.setSound(sfxOn); }, 0)));
+}).catch(() => {});
+else document.getElementById('hbbar').remove();
 }
 </script>
 </body>

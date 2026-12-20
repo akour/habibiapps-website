@@ -1,0 +1,75 @@
+/* Habibi Apps shared header and footer. One file for habibiapps.com, Card Games,
+   Mini Games and Shard Fall (copy it as is). Works on its own: it does not depend on
+   any page stylesheet. Phone menu below 720px, wired by navToggle() in hb-controls.js. */
+.hb-head,.hb-foot{--hh-paper:#f5f3ec;--hh-ink:#202c35;--hh-muted:#626964;--hh-coral:#c44c34;--hh-line:#d8dad0;--hh-panel:#fffdf8;--hh-focus:#c44c34;font-family:Arial,Helvetica,sans-serif;color:var(--hh-ink);box-sizing:border-box}
+.neon .hb-head,.neon .hb-foot{--hh-paper:#12112a;--hh-ink:#f3f0ff;--hh-muted:#bcb7e3;--hh-coral:#ff7ab6;--hh-line:#363262;--hh-panel:#1d1b3f;--hh-focus:#5ee6ff}
+.hb-head *,.hb-foot *{box-sizing:border-box}
+.hb-wrap{max-width:1328px;width:calc(100% - 112px);margin:0 auto}
+@media(max-width:1100px){.hb-wrap{width:calc(100% - 64px)}}
+@media(max-width:560px){.hb-wrap{width:calc(100% - 40px)}}
+.hb-head a,.hb-foot a{color:inherit;text-decoration:none}
+.hb-head a:focus-visible,.hb-head summary:focus-visible,.hb-head button:focus-visible,.hb-foot a:focus-visible{outline:3px solid var(--hh-focus);outline-offset:4px;border-radius:4px}
+/* Logo: the same file everywhere, arrow inside the red box */
+.hb-brand{display:inline-flex;align-items:center;font-size:27px;font-weight:700;letter-spacing:-1.1px;line-height:1;white-space:nowrap;color:var(--hh-ink)}
+.hb-brand .hb-light{font-weight:400}
+.hb-mark{display:inline-block;width:37px;height:37px;margin-right:10px;flex:none;border-radius:10px;background:#c44c34;position:relative}
+.hb-mark svg{display:block;width:100%;height:100%}
+/* Header */
+.hb-head{position:relative;z-index:50;border-bottom:1px solid var(--hh-line);background:transparent}
+.hb-head-in{display:flex;align-items:center;gap:24px;min-height:96px;padding:12px 0}
+.hb-head .hb-brand{margin-right:auto}
+.hb-nav{display:flex;align-items:center;gap:30px;font-size:13px;font-weight:600}
+.hb-nav>a,.hb-nav>details>summary{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;color:var(--hh-ink)}
+.hb-nav>a:hover,.hb-nav>details>summary:hover,.hb-nav [aria-current="page"]{color:var(--hh-coral)}
+.hb-nav .nav-contact{border:1px solid var(--hh-ink);border-radius:99px;padding:0 20px;gap:12px}
+.hb-nav .nav-contact:hover{border-color:var(--hh-coral)}
+.hb-head .hb-switch{flex:none}
+.hb-menu-btn{display:none;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--hh-ink);border-radius:99px;background:transparent;color:var(--hh-ink);font:700 13px/1 Arial,Helvetica,sans-serif;cursor:pointer;margin:0;flex:none}
+.hb-menu-btn .hb-bars{width:16px;height:12px;position:relative;display:inline-block}
+.hb-menu-btn .hb-bars::before,.hb-menu-btn .hb-bars::after,.hb-menu-btn .hb-bars i{content:'';position:absolute;left:0;right:0;height:2px;background:currentColor;border-radius:2px}
+.hb-menu-btn .hb-bars::before{top:0}.hb-menu-btn .hb-bars i{top:5px}.hb-menu-btn .hb-bars::after{bottom:0}
+.hb-head.nav-open .hb-menu-btn .hb-bars i{opacity:0}
+.hb-head.nav-open .hb-menu-btn .hb-bars::before{top:5px;transform:rotate(45deg)}
+.hb-head.nav-open .hb-menu-btn .hb-bars::after{bottom:5px;transform:rotate(-45deg)}
+/* Our games menu: groups and Soon tags */
+.nav-menu .nav-group{display:block;padding:10px 14px 4px;font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--hb-ink,#202c35);opacity:.65}
+.nav-menu .nav-soon{margin-left:auto;padding:3px 8px;border:1px solid currentColor;border-radius:99px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.nav-menu .nav-tag{margin-left:auto;padding-left:12px;font-size:11px;font-weight:600;opacity:.7}
+.nav-menu a{gap:10px}
+/* Laptops and tablets: the menu wraps onto a second row, nothing is hidden */
+@media(max-width:1180px){
+  .hb-head-in{flex-wrap:wrap;row-gap:4px;min-height:0;padding:14px 0 8px}
+  .hb-nav{order:3;width:100%;flex-wrap:wrap;gap:4px 24px}
+}
+/* Phones: logo, look switch and a Menu button that opens the full list */
+@media(max-width:720px){
+  .hb-head-in{gap:12px;padding:12px 0}
+  .hb-brand{font-size:23px}.hb-mark{width:32px;height:32px;margin-right:8px}
+  .hb-menu-btn{display:inline-flex}
+  .hb-nav{display:none;flex-direction:column;align-items:stretch;gap:0;padding:6px 0 10px;font-size:16px}
+  .hb-head.nav-open .hb-nav{display:flex}
+  .hb-nav>a,.hb-nav>details>summary{min-height:50px;border-bottom:1px solid var(--hh-line);padding:0 4px}
+  .hb-nav>details{display:block}
+  .hb-nav>details>summary{display:flex;justify-content:space-between}
+  .hb-nav .nav-contact{margin-top:12px;justify-content:center;border-bottom:1px solid var(--hh-ink)}
+  .hb-head .nav-menu{position:static!important;top:auto!important;left:auto!important;min-width:0;max-width:none;width:100%;margin:4px 0 8px;box-shadow:none!important}
+}
+@media(max-width:480px){
+  .hb-head .hb-switch{display:none;order:4;width:100%;justify-content:center;margin-top:4px}
+  .hb-head.nav-open .hb-switch{display:flex}
+  .hb-head.nav-open .hb-switch button{flex:1}
+}
+/* Footer: Play / Habibi Apps / Get in touch / Privacy */
+.hb-foot{border-top:1px solid var(--hh-line);margin-top:40px;padding:36px 0 28px;color:var(--hh-ink)}
+.hb-foot-top{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.hb-foot-top p{margin:0;font:italic 17px Georgia,'Times New Roman',serif;color:var(--hh-muted)}
+.hb-foot-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:30px 0}
+.hb-foot-h{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--hh-ink)}
+.hb-foot-cols ul{list-style:none;margin:0;padding:0}
+.hb-foot-cols li a{display:inline-flex;align-items:center;min-height:34px;font-size:14px;color:var(--hh-muted)}
+.hb-foot-cols li a:hover{color:var(--hh-coral)}
+.hb-foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:18px;border-top:1px solid var(--hh-line);font-size:12px;color:var(--hh-muted)}
+.hb-foot-bottom a:hover{color:var(--hh-coral)}
+.hb-foot-more{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 4px;font-size:13px;color:var(--hh-muted)}
+.hb-foot-more a{min-height:32px;display:inline-flex;align-items:center}
+@media(max-width:760px){.hb-foot-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}}

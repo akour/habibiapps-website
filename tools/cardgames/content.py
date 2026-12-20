@@ -59,7 +59,7 @@ GAMES = {
          ("Is Tarneeb the same as Spades?", "They are cousins. Both are partnership trick-taking games with bidding, but in Tarneeb the winning bidder chooses the trump suit, while in Spades the trump is always spades.")]),
 "trix": dict(
     title="Trix", country="jordan", native="تركس", tagline="The five-contract card game of the Levant",
-    players="4 (each for themselves)", deck="Standard 52 cards", kind="Compendium of trick-avoiding contracts + layout", time="20 minutes (short game)",
+    players="4 (each for themselves)", deck="Standard 52 cards", kind="Four trick-avoiding contracts plus the Trix layout round", time="20 minutes (short game)",
     meta="Play Trix online free. Learn the rules of the Jordanian card game with five contracts: King of Hearts, Queens, Diamonds, Collections and the Trix layout.",
     intro=["Trix is the game Jordanians settle in for. Each player takes a turn as owner of a kingdom and chooses the order of five contracts. Four of them are about avoiding cards, and one, Trix itself, is a race to empty your hand.",
            "Here you play against three bots. Choose a short game of one kingdom (five deals) or the full game of four kingdoms (twenty deals)."],

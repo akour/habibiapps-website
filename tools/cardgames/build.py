@@ -129,7 +129,7 @@ def build_country(c):
 <h2>More countries</h2><div class="country-grid">{"".join(country_tile(o, up) for o in COUNTRIES if o is not c)}</div>'''
     ld = [{"@type": "CollectionPage", "name": f'Card games from {c["name"]}', "url": BASE + path, "description": c["intro"],
            "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": BASE + f'{c["slug"]}/{x}/', "name": GAMES[x]["title"]} for i, x in enumerate(c["games"])]}}]
-    write(path, page(title=f'{c["adj"]} Card Games: Play {joined} Online Free | Card Games by Country', desc=f'The most popular card games in {c["name"]}: {joined}. Learn the rules and history, then play free in your browser.',
+    write(path, page(title=f'{c["adj"]} Card Games: Play {joined} Online Free | Card Games by Country', desc=f'The most popular card games in {("the " if c["name"] == "United States" else "") + c["name"]}: {joined}. Learn the rules and history, then play free in your browser.',
                      path=path, depth=1, body=body, ld=ld, crumbs=[("Card games by country", ""), (c["name"], None)]))
 
 
@@ -138,7 +138,7 @@ def country_tile(c, up):
 
 
 def build_hub():
-    faq = [(f'What is the most popular card game in {c["name"]}?', f'{GAMES[c["games"][0]]["title"]} is one of the most popular card games in {c["name"]}' + (f', alongside {GAMES[c["games"][1]]["title"]}.' if len(c["games"]) > 1 else '.')) for c in COUNTRIES]
+    faq = [(f'What is the most popular card game in {("the " if c["name"] == "United States" else "") + c["name"]}?', f'{GAMES[c["games"][0]]["title"]} is one of the most popular card games in {("the " if c["name"] == "United States" else "") + c["name"]}' + (f', alongside {GAMES[c["games"][1]]["title"]}.' if len(c["games"]) > 1 else '.')) for c in COUNTRIES]
     body = f'''<section class="hero"><p class="eyebrow">Free · No sign-up · Play in your browser</p><h1>Card games by country<br><em>Play the world's favourite card games.</em></h1>
 <p class="lead">Every country has the card game it grew up with. Pick a country, learn how its favourite game is played, and play it right here against friendly bots. We are starting with Jordan and the nine most populous countries in the world.</p></section>
 <h2>Choose a country</h2><div class="country-grid">{"".join(country_tile(c, "") for c in COUNTRIES)}</div>

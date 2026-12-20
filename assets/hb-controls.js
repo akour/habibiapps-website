@@ -1,4 +1,4 @@
-/* Habibi Apps shared game controls, v1.
+/* Habibi Apps shared game controls, v2.
  * One file, copied as is into habibiapps.com (assets/hb-controls.js), Mini Games
  * (src/web/hb-controls.js) and Shard Fall (src/game/hb-controls.js). Edit it in one
  * place and copy it to the others.
@@ -9,6 +9,7 @@
  * HB.controls(box, options): the control row the games share, always in this order:
  * Full screen, Neon Night, Music, Sound, then any extra buttons a game adds.
  * HB.headerSwitch(container): the Calm / Neon Night switch for a site header.
+ * HB.navToggle(): the phone Menu button of the shared header (see hb-shell.css).
  */
 const COOKIE = 'hb-theme';
 const LOOKS = ['calm', 'neon'];
@@ -133,20 +134,54 @@ export function headerSwitch(container) {
   return wrap;
 }
 
-/** Games that sit under "Our games" in the menu. Add new standalone games here. */
+/** Games that sit under "Our games" in the menu: [name, url, tag]. A tag of "Soon" marks a
+ * game nobody can play yet; those are listed after the playable ones. Add new games here. */
 export const GAMES = [
-  ['Shard Fall', 'https://shardfall.habibiapps.com/'],
-  ['Habibi Horde', 'https://habibiapps.com/habibihorde/'],
-  ['Mosaic Drop', 'https://habibiapps.com/mosaicdrop/'],
-  ['Balance Blast', 'https://habibiapps.com/balanceblast/'],
-  ['3 Match Latte', 'https://habibiapps.com/lattematch/'],
-  ['What Came First?', 'https://habibiapps.com/what-came-first/'],
+  ['Shard Fall', 'https://shardfall.habibiapps.com/', 'Browser'],
+  ['Habibi Horde', 'https://habibiapps.com/habibihorde/', 'Browser'],
+  ['Void Stack', 'https://play.google.com/store/apps/details?id=com.oneapps.voidstack', 'Android'],
+  ['Habibi, Run!', 'https://play.google.com/store/apps/details?id=com.oneapps.habibirun', 'Android'],
+  ['Mosaic Drop', 'https://habibiapps.com/mosaicdrop/', 'Soon'],
+  ['Balance Blast', 'https://habibiapps.com/balanceblast/', 'Soon'],
+  ['3 Match Latte', 'https://habibiapps.com/lattematch/', 'Soon'],
+  ['What Came First?', 'https://habibiapps.com/what-came-first/', 'Soon'],
 ];
 
 /** The "Our games" menu item as HTML. `current` is the address of the page it is printed on. */
 export function gamesMenuHtml(current = '', allHref = 'https://habibiapps.com/#games') {
-  const links = GAMES.map(([name, url]) => `<a href="${url}"${url === current ? ' aria-current="page"' : ''}>${name}</a>`).join('');
-  return `<details class="nav-games"><summary>Our games</summary><div class="nav-menu"><a class="nav-all" href="${allHref}">All our games</a>${links}</div></details>`;
+  const link = ([name, url, tag]) => {
+    const ext = url.includes('play.google') ? ' target="_blank" rel="noopener"' : '';
+    const badge = tag === 'Soon' ? '<span class="nav-soon">Soon</span>' : `<span class="nav-tag">${tag}</span>`;
+    return `<a href="${url}"${ext}${url === current ? ' aria-current="page"' : ''}>${name}${badge}</a>`;
+  };
+  const now = GAMES.filter((g) => g[2] !== 'Soon').map(link).join('');
+  const soon = GAMES.filter((g) => g[2] === 'Soon').map(link).join('');
+  return `<details class="nav-games"><summary>Our games</summary><div class="nav-menu"><a class="nav-all" href="${allHref}">All our games</a><span class="nav-group">Play now</span>${now}<span class="nav-group">Coming soon</span>${soon}</div></details>`;
+}
+
+/** The phone menu of the shared header (.hb-head): the Menu button opens and closes the
+ * full list below 720px. Closes on Escape, on a link tap and when the screen gets wider. */
+export function navToggle(root) {
+  if (!doc) return;
+  for (const head of (root || doc).querySelectorAll('.hb-head')) {
+    const btn = head.querySelector('.hb-menu-btn');
+    if (!btn || btn.dataset.hbWired) continue;
+    btn.dataset.hbWired = '1';
+    const set = (open) => {
+      head.classList.toggle('nav-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    };
+    btn.addEventListener('click', () => set(!head.classList.contains('nav-open')));
+    head.addEventListener('click', (e) => { if (e.target.closest('.hb-nav a')) set(false); });
+    doc.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && head.classList.contains('nav-open')) { set(false); btn.focus(); }
+    });
+    if (typeof window !== 'undefined' && window.matchMedia) {
+      const mq = window.matchMedia('(min-width: 721px)');
+      const off = () => { if (mq.matches) set(false); };
+      if (mq.addEventListener) mq.addEventListener('change', off); else if (mq.addListener) mq.addListener(off);
+    }
+  }
 }
 
 /** Makes every "Our games" menu open under its button, and close on Escape or a click elsewhere. */
@@ -156,7 +191,8 @@ export function navMenus(root) {
   const menus = Array.from((root || doc).querySelectorAll('details.nav-games'));
   const place = (d) => {
     const menu = d.querySelector('.nav-menu');
-    const header = d.closest('header') || doc.body;
+    if (d.closest('.hb-head.nav-open')) { if (menu) { menu.style.top = ''; menu.style.left = ''; } return; }
+    const header = d.closest('.hb-head') || d.closest('header') || doc.body;
     if (!menu) return;
     const h = header.getBoundingClientRect();
     const s = d.querySelector('summary').getBoundingClientRect();
@@ -261,6 +297,6 @@ export function controls(box, options = {}) {
   };
 }
 
-export const HB = { theme, controls, headerSwitch, bootScript, SWITCH_HTML, CSS, GAMES, gamesMenuHtml, navMenus, version: 1 };
+export const HB = { theme, controls, headerSwitch, bootScript, SWITCH_HTML, CSS, GAMES, gamesMenuHtml, navMenus, navToggle, version: 2 };
 if (typeof window !== 'undefined') window.HB = HB;
 export default HB;

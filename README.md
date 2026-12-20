@@ -30,3 +30,12 @@ The production backend uses Supabase Auth/Postgres and Edge Functions,
 Lemon Squeezy Checkout, and Resend. See `BACKEND_SETUP.md` for the required database
 migration, environment variables, webhook and deployment setup. The public signup
 fails safely until those services are configured.
+
+## Shared header and footer
+
+Every habibiapps.com and Card Games page uses one header (logo, Our games menu, phone
+Menu button, Calm / Neon Night switch) and one four-column footer. The HTML comes from
+`tools/site-shell/shell.py`; run `python3 tools/site-shell/stamp.py .` after changing it
+or after rebuilding Card Games with `tools/cardgames/build.py`. Styles are in
+`assets/hb-shell.css` and the phone menu is wired by `navToggle()` in `assets/hb-controls.js`.
+Mini Games and Shard Fall carry copies of both files.
