@@ -4,3 +4,5 @@
 .dev.vars*
 wrangler.jsonc
 .assetsignore
+tools/i18n/
+__pycache__/

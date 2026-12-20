@@ -3,20 +3,30 @@ Run from the repo root after editing shell.py or rebuilding Card Games: python3 
 import re, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from shell import header, footer, H
-root = pathlib.Path(sys.argv[1])
 COUNTRIES = [("jordan","Jordan"),("india","India"),("china","China"),("united-states","United States"),("indonesia","Indonesia"),
              ("pakistan","Pakistan"),("nigeria","Nigeria"),("brazil","Brazil"),("bangladesh","Bangladesh"),("russia","Russia")]
 GAMEPAGES = {"habibihorde","mosaicdrop","balanceblast","lattematch","what-came-first"}
-n = 0
-for p in sorted(root.rglob('*.html')):
+
+
+def url_of(rel):
+    return "/" + (rel[:-len("index.html")] if rel.endswith("index.html") else rel[:-5])
+
+
+def run(root, ar_paths=None):
+  """ar_paths: public paths that have an Arabic copy (default: whatever is under ar/)."""
+  root = pathlib.Path(root)
+  if ar_paths is None:
+    ar_paths = {url_of(p.relative_to(root / "ar").as_posix()) for p in (root / "ar").rglob("*.html")} if (root / "ar").exists() else set()
+  n = 0
+  for p in sorted(root.rglob('*.html')):
     rel = p.relative_to(root).as_posix()
-    if rel.startswith('available-jobs/'): continue
+    if rel.startswith('available-jobs/') or rel.startswith('ar/'): continue
     s = p.read_text()
     if 'class="site-header' not in s and 'class="hb-head"' not in s: continue
     top = rel.split('/')[0]
     section = {"about":"about","services":"services","cardgames":"cards"}.get(top, "")
     current = f"{H}/{top}/" if top in GAMEPAGES else ""
-    hd = header(current, section)
+    hd = header(current, section, H + '/ar' + url_of(rel) if url_of(rel) in ar_paths else '')
     if top == 'cardgames':
         more = '<nav class="hb-foot-more" aria-label="Card games by country"><a href="https://habibiapps.com/cardgames/">Card games by country:</a>' + ''.join(
             f'<a href="https://habibiapps.com/cardgames/{s_}/">{n_}</a>' for s_, n_ in COUNTRIES) + '</nav>'
@@ -36,4 +46,8 @@ for p in sorted(root.rglob('*.html')):
     if '<body id="top">' not in s:
         s = re.sub(r'<body(?![^>]*id=)', '<body id="top"', s, count=1)
     p.write_text(s); n += 1
-print('stamped', n)
+  print('stamped', n)
+
+
+if __name__ == '__main__':
+    run(sys.argv[1])

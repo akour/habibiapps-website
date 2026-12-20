@@ -5,6 +5,13 @@
     "com.oneapps.voidstack": "void_stack",
     "com.oneapps.habibirun": "habibi_run",
   };
+  const T = (document.documentElement.lang || "").slice(0, 2) === "ar" ? {
+    title: "خيارات الخصوصية", read: "اقرأ إشعار الخصوصية", link: "/ar/privacy/", allow: "السماح بالتحليلات", deny: "رفض",
+    body: "اسمح لـ Google Analytics بقياس زيارات الصفحات والنقرات على روابط Google Play والبريد الإلكتروني. يمكنك تغيير اختيارك في أي وقت.",
+  } : {
+    title: "Your privacy choices", read: "Read our privacy notice", link: "/privacy/", allow: "Allow analytics", deny: "Reject",
+    body: "Allow Google Analytics to measure page visits and clicks to our Google Play and email links. You can change your choice at any time.",
+  };
   let analyticsLoaded = false;
   let banner;
 
@@ -49,13 +56,13 @@
       banner.setAttribute("aria-labelledby", "analytics-consent-title");
       banner.innerHTML = `
         <div class="analytics-consent__copy">
-          <h2 id="analytics-consent-title">Your privacy choices</h2>
-          <p>Allow Google Analytics to measure page visits and clicks to our Google Play and email links. You can change your choice at any time.</p>
-          <a href="/privacy/">Read our privacy notice</a>
+          <h2 id="analytics-consent-title">${T.title}</h2>
+          <p>${T.body}</p>
+          <a href="${T.link}">${T.read}</a>
         </div>
         <div class="analytics-consent__actions">
-          <button type="button" data-analytics-choice="allow">Allow analytics</button>
-          <button type="button" data-analytics-choice="deny">Reject</button>
+          <button type="button" data-analytics-choice="allow">${T.allow}</button>
+          <button type="button" data-analytics-choice="deny">${T.deny}</button>
         </div>`;
       document.body.appendChild(banner);
       banner.addEventListener("click", (event) => {

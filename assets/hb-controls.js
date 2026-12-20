@@ -12,6 +12,27 @@
  * HB.navToggle(): the phone Menu button of the shared header (see hb-shell.css).
  */
 const COOKIE = 'hb-theme';
+/** Arabic labels for pages with <html lang="ar"> (Arabic copies of the sites). */
+const AR_TEXT = {
+  'Full screen': 'ملء الشاشة', 'Exit full screen': 'الخروج من ملء الشاشة', 'Neon Night': 'ليل نيون', Calm: 'هادئ',
+  Music: 'الموسيقى', Sound: 'الصوت', Pause: 'إيقاف مؤقت', Resume: 'متابعة', Restart: 'إعادة البدء', 'Game controls': 'أدوات التحكم باللعبة',
+  Look: 'المظهر', 'Our games': 'ألعابنا', 'All our games': 'كل ألعابنا', 'Play now': 'العب الآن', 'Coming soon': 'قريبًا',
+  Soon: 'قريبًا', Browser: 'المتصفح', Android: 'أندرويد', Back: 'رجوع', Help: 'مساعدة', Hint: 'تلميح', Undo: 'تراجع',
+};
+const isAr = () => typeof document !== 'undefined' && (document.documentElement.lang || '').slice(0, 2) === 'ar';
+/** The label in the page's language. */
+export const t = (en) => (isAr() && AR_TEXT[en]) || en;
+/** Language links (.hb-lang): remember the choice for every habibiapps.com site, like the look. */
+function langLinks() {
+  if (typeof document === 'undefined' || document.documentElement.dataset.hbLang) return;
+  document.documentElement.dataset.hbLang = '1';
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a.hb-lang[data-lang]');
+    if (!a) return;
+    const dom = /(^|\.)habibiapps\.com$/.test(location.hostname) ? '; domain=.habibiapps.com' : '';
+    document.cookie = `hb-lang=${a.dataset.lang}; path=/; max-age=31536000; SameSite=Lax${dom}`;
+  });
+}
 const LOOKS = ['calm', 'neon'];
 const ICON = {
   full: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
@@ -112,7 +133,7 @@ export function bootScript(fallback = 'calm', legacyKey = '') {
 
 /** The switch's HTML, for pages that print it in their header before any script runs. */
 export const SWITCH_HTML =
-  '<div class="hb-switch" role="group" aria-label="Look"><button type="button" data-look="calm" aria-pressed="true">Calm</button><button type="button" data-look="neon" aria-pressed="false">Neon Night</button></div>';
+  `<div class="hb-switch" role="group" aria-label="${t('Look')}"><button type="button" data-look="calm" aria-pressed="true">${t('Calm')}</button><button type="button" data-look="neon" aria-pressed="false">${t('Neon Night')}</button></div>`;
 
 /** Wires the Calm / Neon Night switch: pass a printed .hb-switch, or any element to add one to. */
 export function headerSwitch(container) {
@@ -151,18 +172,19 @@ export const GAMES = [
 export function gamesMenuHtml(current = '', allHref = 'https://habibiapps.com/#games') {
   const link = ([name, url, tag]) => {
     const ext = url.includes('play.google') ? ' target="_blank" rel="noopener"' : '';
-    const badge = tag === 'Soon' ? '<span class="nav-soon">Soon</span>' : `<span class="nav-tag">${tag}</span>`;
+    const badge = tag === 'Soon' ? `<span class="nav-soon">${t('Soon')}</span>` : `<span class="nav-tag">${t(tag)}</span>`;
     return `<a href="${url}"${ext}${url === current ? ' aria-current="page"' : ''}>${name}${badge}</a>`;
   };
   const now = GAMES.filter((g) => g[2] !== 'Soon').map(link).join('');
   const soon = GAMES.filter((g) => g[2] === 'Soon').map(link).join('');
-  return `<details class="nav-games"><summary>Our games</summary><div class="nav-menu"><a class="nav-all" href="${allHref}">All our games</a><span class="nav-group">Play now</span>${now}<span class="nav-group">Coming soon</span>${soon}</div></details>`;
+  return `<details class="nav-games"><summary>${t('Our games')}</summary><div class="nav-menu"><a class="nav-all" href="${allHref}">${t('All our games')}</a><span class="nav-group">${t('Play now')}</span>${now}<span class="nav-group">${t('Coming soon')}</span>${soon}</div></details>`;
 }
 
 /** The phone menu of the shared header (.hb-head): the Menu button opens and closes the
  * full list below 720px. Closes on Escape, on a link tap and when the screen gets wider. */
 export function navToggle(root) {
   if (!doc) return;
+  langLinks();
   for (const head of (root || doc).querySelectorAll('.hb-head')) {
     const btn = head.querySelector('.hb-menu-btn');
     if (!btn || btn.dataset.hbWired) continue;
@@ -199,7 +221,8 @@ export function navMenus(root) {
     if (getComputedStyle(header).position === 'static') header.style.position = 'relative';
     menu.style.top = `${s.bottom - h.top + 2}px`;
     const width = menu.offsetWidth || 230;
-    const left = Math.max(8, Math.min(s.left - h.left - 8, h.width - width - 8));
+    const rtl = getComputedStyle(header).direction === 'rtl';
+    const left = Math.max(8, Math.min(rtl ? s.right - h.left - width + 8 : s.left - h.left - 8, h.width - width - 8));
     menu.style.left = `${left}px`;
   };
   for (const d of menus) {
@@ -228,9 +251,9 @@ export function controls(box, options = {}) {
   const row = doc.createElement('div');
   row.className = 'hb-ctl';
   row.setAttribute('role', 'group');
-  row.setAttribute('aria-label', 'Game controls');
+  row.setAttribute('aria-label', t('Game controls'));
   const btn = (id, icon, label, pressed) =>
-    `<button type="button" data-hb="${id}"${pressed === undefined ? '' : ` aria-pressed="${pressed}"`}>${svg(icon)}<span class="hb-lbl">${label}</span></button>`;
+    `<button type="button" data-hb="${id}"${pressed === undefined ? '' : ` aria-pressed="${pressed}"`}>${svg(icon)}<span class="hb-lbl">${t(label)}</span></button>`;
   let html = '';
   if (options.full) html += btn('full', 'full', 'Full screen');
   if (options.theme !== false) html += btn('neon', 'neon', 'Neon Night', theme.get() === 'neon');
@@ -248,8 +271,8 @@ export function controls(box, options = {}) {
   const showFull = (on) => {
     target.classList.toggle('hb-full', on);
     doc.documentElement.classList.toggle('hb-noscroll', on);
-    fullBtn.innerHTML = `${svg(on ? 'exit' : 'full')}<span class="hb-lbl">${on ? 'Exit full screen' : 'Full screen'}</span>`;
-    fullBtn.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+    fullBtn.innerHTML = `${svg(on ? 'exit' : 'full')}<span class="hb-lbl">${t(on ? 'Exit full screen' : 'Full screen')}</span>`;
+    fullBtn.setAttribute('aria-label', t(on ? 'Exit full screen' : 'Full screen'));
     if (options.onFull) setTimeout(() => options.onFull(on), 60);
   };
   const setFull = async (on) => {
@@ -297,6 +320,6 @@ export function controls(box, options = {}) {
   };
 }
 
-export const HB = { theme, controls, headerSwitch, bootScript, SWITCH_HTML, CSS, GAMES, gamesMenuHtml, navMenus, navToggle, version: 2 };
+export const HB = { t, theme, controls, headerSwitch, bootScript, SWITCH_HTML, CSS, GAMES, gamesMenuHtml, navMenus, navToggle, version: 2 };
 if (typeof window !== 'undefined') window.HB = HB;
 export default HB;

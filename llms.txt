@@ -19,6 +19,15 @@ Habibi Apps is founded and run by Ahmed Akour, based in the Hashemite Kingdom of
 - [Google Play publisher](https://play.google.com/store/apps/developer?id=Habibi+%40pps): Habibi Apps apps and games.
 - [Sorted (sort3d.space)](https://sort3d.space/): Organic growth workspace and AEO service founded by the same person, Ahmed Akour. Separate product and brand, same founder.
 
+## Arabic version
+
+The site is also in Arabic (Modern Standard Arabic), at https://habibiapps.com/ar/ with the same paths under /ar/ (for example https://habibiapps.com/ar/about/ and https://habibiapps.com/ar/ahmed-akour/). Each English page and its Arabic copy link to each other with hreflang (en, ar, x-default). Game names stay in English in the Arabic pages. The English pages are the source; where a legal page differs, the English version applies.
+
+- [Habibi Apps بالعربية](https://habibiapps.com/ar/): الصفحة الرئيسية بالعربية.
+- [عن الاستوديو](https://habibiapps.com/ar/about/)
+- [أحمد عكور](https://habibiapps.com/ar/ahmed-akour/)
+- [الخدمات: ASO وAEO](https://habibiapps.com/ar/services/)
+
 ## Primary pages
 
 - [Home](https://habibiapps.com/): Habibi Apps mobile products, games, publishing, growth work, and contact section.

@@ -6,7 +6,7 @@ MARK = ('<span class="hb-mark" aria-hidden="true"><svg viewBox="0 0 64 64" focus
         '<path d="M19 13h9v19c3-4 6-6 11-6 8 0 12 5 12 13v13h-9V40c0-5-2-7-6-7-5 0-8 4-8 10v9h-9z" fill="#f5f3ec"/>'
         '<path d="M41 9h13v13M54 9 42 21" stroke="#f5f3ec" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
         '</svg></span>')
-BRAND = f'<a class="hb-brand" href="{H}/" aria-label="Habibi Apps home">{MARK}habibi<span class="hb-light">apps</span></a>'
+BRAND = f'<a class="hb-brand" href="{H}/" aria-label="Habibi Apps home" translate="no">{MARK}habibi<span class="hb-light">apps</span></a>'
 PLAY_NOW = [
     ("Shard Fall", "https://shardfall.habibiapps.com/", "Browser"),
     ("Habibi Horde", f"{H}/habibihorde/", "Browser"),
@@ -45,13 +45,20 @@ def games_menu(current=""):
     return out + '</div></details>'
 
 
-def header(current="", section=""):
+def lang_link(href):
+    """Language switch to the Arabic copy of this page (English pages only; the Arabic build swaps it)."""
+    if not href:
+        return ''
+    return f'<a class="hb-lang" href="{href}" hreflang="ar" lang="ar" data-lang="ar" translate="no">العربية</a>'
+
+
+def header(current="", section="", ar_href=""):
     nav = games_menu(current)
     for key, name, url in TOP:
         nav += f'<a href="{url}"{" aria-current=\"page\"" if key == section else ""}>{name}</a>'
     nav += f'<a class="nav-contact" href="{H}/#contact">Let’s talk <span aria-hidden="true">↗</span></a>'
     return ('<header class="hb-head"><div class="hb-wrap hb-head-in">' + BRAND +
-            f'<nav class="hb-nav" id="hb-nav" aria-label="Main navigation">{nav}</nav>' + SWITCH +
+            f'<nav class="hb-nav" id="hb-nav" aria-label="Main navigation">{nav}</nav>' + lang_link(ar_href) + SWITCH +
             '<button type="button" class="hb-menu-btn" aria-expanded="false" aria-controls="hb-nav"><span class="hb-bars" aria-hidden="true"><i></i></span>Menu</button>'
             '</div></header>')
 

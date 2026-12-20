@@ -1,0 +1,36 @@
+/* Arabic pages (html lang="ar" dir="rtl"): font, right-to-left fixes. Loaded last on every /ar/ page.
+   Fonts: IBM Plex Sans Arabic (body) and Noto Naskh Arabic (the coral emphasis that is Georgia italic in English),
+   self-hosted, SIL Open Font License (assets/fonts/OFL-*.txt). Latin words (brand and game names) keep Arial. */
+@font-face{font-family:"Plex Arabic";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:"Plex Arabic";font-style:normal;font-weight:500 600;font-display:swap;src:url(/assets/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:"Plex Arabic";font-style:normal;font-weight:700 900;font-display:swap;src:url(/assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:"Naskh Arabic";font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/noto-naskh-arabic-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+:root[lang=ar]{--ar-sans:"Plex Arabic",Arial,Helvetica,sans-serif;--ar-serif:"Naskh Arabic",Georgia,serif;--serif:var(--ar-serif)}
+[lang=ar] body,[lang=ar] .hb-head,[lang=ar] .hb-foot,[lang=ar] button,[lang=ar] input,[lang=ar] textarea,[lang=ar] select,
+[lang=ar] h1,[lang=ar] h2,[lang=ar] h3,[lang=ar] h4,[lang=ar] p,[lang=ar] li,[lang=ar] a,[lang=ar] span,[lang=ar] label,[lang=ar] summary,[lang=ar] strong,[lang=ar] small,[lang=ar] dt,[lang=ar] dd,[lang=ar] figcaption,[lang=ar] blockquote{font-family:var(--ar-sans)}
+/* Arabic letters join: no letter spacing, no fake italic */
+[lang=ar] *{letter-spacing:0!important}
+[lang=ar] em,[lang=ar] i,[lang=ar] .hb-foot-top p,[lang=ar] .photo-note,[lang=ar] .review-copy,[lang=ar] .product-hero .lead,[lang=ar] .play-stamp strong,[lang=ar] .work-graphic span,[lang=ar] .footer-top p{font-family:var(--ar-serif);font-style:normal}
+[lang=ar] em{font-weight:600}
+[lang=ar] h1,[lang=ar] h2{line-height:1.22!important}
+[lang=ar] h3,[lang=ar] h4{line-height:1.35}
+[lang=ar] body{line-height:1.75}
+/* Logo and code stay left to right */
+[dir=rtl] .hb-brand,[dir=rtl] code,[dir=rtl] .ltr{direction:ltr;unicode-bidi:isolate}
+[dir=rtl] .hb-head .hb-brand{margin-right:0;margin-left:auto}
+/* Header menu */
+[dir=rtl] .nav-games .nav-menu{left:auto;right:0}
+[dir=rtl] .nav-menu .nav-soon,[dir=rtl] .nav-menu .nav-tag{margin-left:0;margin-right:auto}
+[dir=rtl] .nav-menu .nav-tag{padding-left:0;padding-right:12px}
+@media(max-width:720px){[dir=rtl] .hb-head .nav-menu{right:auto!important}}
+/* Lists and small arrows */
+[dir=rtl] .privacy-copy ul{padding-left:0;padding-right:23px}
+[dir=rtl] .service-card li:before{margin-right:0;margin-left:8px}
+[dir=rtl] .expertise-list li:before{margin-right:0;margin-left:9px}
+[dir=rtl] .who-section li:before{content:"←";margin-right:0;margin-left:11px}
+[dir=rtl] .experiment-loop li:not(:last-child):after{content:"←";right:auto;left:-11px}
+[dir=rtl] .connect-links>a:hover{transform:translateX(-5px)}
+[dir=rtl] .hero-star{margin-left:0;margin-right:8px}
+[dir=rtl] .nav-contact span{margin-left:0;margin-right:6px}
+/* Numbers, emails and web addresses inside Arabic text */
+[dir=rtl] a[href^="mailto:"]{unicode-bidi:plaintext}

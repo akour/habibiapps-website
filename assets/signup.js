@@ -4,12 +4,29 @@
    Colours follow --hs-* CSS variables, so each site can theme it. Sends no email itself. */
 (() => {
   const ENDPOINT = "https://mjmwfocpswpvqtmuxiqv.supabase.co/functions/v1/email-signup";
-  const PRIVACY = "https://habibiapps.com/privacy/#email-updates";
+  const AR = (document.documentElement.lang || "").slice(0, 2) === "ar";
+  const PRIVACY = AR ? "https://habibiapps.com/ar/privacy/#email-updates" : "https://habibiapps.com/privacy/#email-updates";
+  // Arabic copy for pages with <html lang="ar">
+  const T = AR ? {
+    email: "البريد الإلكتروني", button: "اشترك", hp: "اترك هذا الحقل فارغًا", privacy: "إشعار الخصوصية",
+    bad: "يرجى التحقق من عنوان بريدك الإلكتروني.", wait: "جارٍ الاشتراك…", done: "شكرًا، أصبحت على القائمة.",
+    many: "محاولات كثيرة الآن. يرجى المحاولة بعد ساعة.", err: "حدث خطأ. يرجى المحاولة مرة أخرى.",
+    net: "حدث خطأ. يرجى التحقق من اتصالك والمحاولة مرة أخرى.",
+  } : {
+    email: "Email address", button: "Sign me up", hp: "Leave this empty", privacy: "Privacy notice",
+    bad: "Please check your email address.", wait: "Signing you up…", done: "Thanks, you’re on the list.",
+    many: "Too many tries just now. Please try again in an hour.", err: "Something went wrong. Please try again.",
+    net: "Something went wrong. Please check your connection and try again.",
+  };
   const script = document.currentScript;
   const site = (script && script.dataset.site) || (location.hostname.startsWith("minigames") ? "minigames" : "habibiapps");
   const startedAt = Date.now();
 
-  const COPY = {
+  const COPY = AR ? {
+    games: { eyebrow: "ابقَ على اطلاع", title: "ألعاب جديدة، <em>أولًا بأول.</em>", body: "رسالة قصيرة عندما نطلق لعبة جديدة أو لعبة مصغّرة." },
+    growth: { eyebrow: "ملاحظات من استوديو النمو", title: "ملاحظات ASO، <em>بين حين وآخر.</em>", body: "رسائل قصيرة فيها دروس عن صفحات المتجر ودراسات حالة جديدة من تطبيقاتنا." },
+    studio: { eyebrow: "ابقَ على اطلاع", title: "أخبار <em>الاستوديو.</em>", body: "رسالة قصيرة عندما نطلق لعبة أو أداة أو دراسة حالة جديدة." },
+  } : {
     games: {
       eyebrow: "Stay in the loop",
       title: "New games, <em>first.</em>",
@@ -26,7 +43,7 @@
       body: "A short email when we launch a new game, tool or case study.",
     },
   };
-  const CONSENT = "By signing up you agree to get occasional emails from Habibi Apps. Unsubscribe any time.";
+  const CONSENT = AR ? "باشتراكك توافق على تلقي رسائل بريد إلكتروني من حين لآخر من Habibi Apps. يمكنك إلغاء الاشتراك في أي وقت." : "By signing up you agree to get occasional emails from Habibi Apps. Unsubscribe any time.";
 
   const CSS = `
 .hs-signup{--_bg:var(--hs-bg,#eae7dc);--_fg:var(--hs-fg,#202c35);--_muted:var(--hs-muted,#626964);--_accent:var(--hs-accent,#c44c34);--_line:var(--hs-line,#d8dad0);--_field:var(--hs-field,#fff);--_btn:var(--hs-button,#202c35);--_btnfg:var(--hs-button-fg,#f5f3ec);
@@ -35,7 +52,7 @@
 .hs-signup *{box-sizing:border-box}
 .hs-signup .hs-eyebrow{margin:0 0 12px;text-transform:uppercase;font-size:11px;font-weight:600;letter-spacing:.13em;color:var(--_fg)}
 .hs-signup .hs-title{margin:0 0 12px;font-size:clamp(30px,3.4vw,46px);font-weight:600;line-height:1.05;letter-spacing:-.05em;color:var(--_fg)}
-.hs-signup .hs-title em{font-family:Georgia,'Times New Roman',serif;font-weight:400;color:var(--_accent)}
+.hs-signup .hs-title em{font-family:var(--ar-serif,Georgia),Georgia,'Times New Roman',serif;font-weight:400;color:var(--_accent)}
 .hs-signup .hs-body{margin:0;font-size:15px;line-height:1.6;color:var(--_muted);max-width:440px}
 .hs-signup form{margin:0}
 .hs-signup .hs-row{display:flex;gap:10px}
@@ -85,12 +102,12 @@
       <div class="hs-side">
         <form novalidate>
           <div class="hs-row">
-            <label class="hs-sr" for="${id}">Email address</label>
-            <input id="${id}" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required maxlength="254">
-            <button type="submit">Sign me up</button>
+            <label class="hs-sr" for="${id}">${T.email}</label>
+            <input id="${id}" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required maxlength="254" dir="ltr">
+            <button type="submit">${T.button}</button>
           </div>
-          <div class="hs-hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-          <p class="hs-consent">${CONSENT} <a href="${PRIVACY}">Privacy notice</a>.</p>
+          <div class="hs-hp" aria-hidden="true"><label>${T.hp}<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <p class="hs-consent">${CONSENT} <a href="${PRIVACY}">${T.privacy}</a>.</p>
           <p class="hs-status" role="status" aria-live="polite"></p>
         </form>
       </div>`;
@@ -106,12 +123,12 @@
       event.preventDefault();
       const email = input.value.trim();
       if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)) {
-        say("Please check your email address.", "error");
+        say(T.bad, "error");
         input.focus();
         return;
       }
       button.disabled = true;
-      say("Signing you up…");
+      say(T.wait);
       try {
         const res = await fetch(ENDPOINT, {
           method: "POST",
@@ -127,14 +144,14 @@
           }),
         });
         if (res.ok) {
-          section.querySelector(".hs-side").innerHTML = `<p class="hs-done" role="status">Thanks, you’re on the list.</p>`;
+          section.querySelector(".hs-side").innerHTML = `<p class="hs-done" role="status">${T.done}</p>`;
           return;
         }
-        if (res.status === 429) say("Too many tries just now. Please try again in an hour.", "error");
-        else if (res.status === 400) say("Please check your email address.", "error");
-        else say("Something went wrong. Please try again.", "error");
+        if (res.status === 429) say(T.many, "error");
+        else if (res.status === 400) say(T.bad, "error");
+        else say(T.err, "error");
       } catch {
-        say("Something went wrong. Please check your connection and try again.", "error");
+        say(T.net, "error");
       }
       button.disabled = false;
     });

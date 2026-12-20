@@ -31,6 +31,9 @@
 .hb-head.nav-open .hb-menu-btn .hb-bars i{opacity:0}
 .hb-head.nav-open .hb-menu-btn .hb-bars::before{top:5px;transform:rotate(45deg)}
 .hb-head.nav-open .hb-menu-btn .hb-bars::after{bottom:5px;transform:rotate(-45deg)}
+/* Language switch: English pages link to the Arabic copy, Arabic pages back (cookie hb-lang, hb-controls.js) */
+.hb-lang{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1px solid var(--hh-line,#d8dad0);border-radius:99px;font:700 14px/1 Arial,Helvetica,sans-serif;color:var(--hh-ink,#202c35);text-decoration:none;flex:none;white-space:nowrap}
+.hb-lang:hover{border-color:var(--hh-coral,#c44c34);color:var(--hh-coral,#c44c34)}
 /* Our games menu: groups and Soon tags */
 .nav-menu .nav-group{display:block;padding:10px 14px 4px;font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--hb-ink,#202c35);opacity:.65}
 .nav-menu .nav-soon{margin-left:auto;padding:3px 8px;border:1px solid currentColor;border-radius:99px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
