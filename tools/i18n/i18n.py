@@ -256,7 +256,7 @@ def extract():
             todo.setdefault(rel, []).append(k)
     TODO.write_text(json.dumps(todo, ensure_ascii=False, indent=1))
     n = sum(len(v) for v in todo.values())
-    print(f"{n} segments to translate in {len(todo)} pages -> {TODO.relative_to(ROOT)}")
+    print(f"{n} segments to translate in {len(todo)} pages -> {TODO}")
     return n
 
 
@@ -393,7 +393,7 @@ def build():
         if core:  # card games: Arabic game text (cardgames/assets/ar.js) loads before the engine
             core["src"] = re.sub(r"\?v=\d+", "", core["src"]) + "?v=5"
             core.insert_before(soup.new_tag("script", src="/cardgames/assets/ar.js?v=1", defer=""))
-        soup.head.append(soup.new_tag("link", rel="stylesheet", href="/assets/hb-ar.css?v=3"))
+        soup.head.append(soup.new_tag("link", rel="stylesheet", href=os.environ.get("I18N_AR_CSS", "/assets/hb-ar.css?v=3")))
         lang_switch(soup, "en", en_url)
         out = ROOT / ar_rel(rel)
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -404,7 +404,7 @@ def build():
         sys.exit(f"build stopped: {n} segments without Arabic in {list(missing)} (see todo.json)")
     SITES[H] = sorted(p for p in ar_paths if p != "/404")
     SITES_FILE.write_text(json.dumps(SITES, indent=0))
-    if not OTHER_SITE:
+    if (ROOT / "sitemap.xml").exists():
         sitemap(ar_paths)
     print(f"built {len(PAGES)} Arabic pages")
 
@@ -415,7 +415,7 @@ def sitemap(ar_paths):
     if "xmlns:xhtml" not in s:
         s = s.replace('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
                       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"', 1)
-    s = re.sub(r"\s*<url>\s*<loc>https://habibiapps\.com/ar/.*?</url>", "", s, flags=re.S)
+    s = re.sub(r"\s*<url>\s*<loc>" + re.escape(H) + r"/ar/.*?</url>", "", s, flags=re.S)
     s = re.sub(r"\s*<xhtml:link [^>]*/>", "", s)
 
     def alts(p):
@@ -429,7 +429,7 @@ def sitemap(ar_paths):
         if p in ar_paths and p != "/404":
             return m.group(0).replace("</url>", alts(p) + "</url>", 1)
         return m.group(0)
-    s = re.sub(r"<url>\s*<loc>(https://habibiapps\.com[^<]*)</loc>.*?</url>", add, s, flags=re.S)
+    s = re.sub(r"<url>\s*<loc>(" + re.escape(H) + r"[^<]*)</loc>.*?</url>", add, s, flags=re.S)
     extra = "".join(f"\n  <url><loc>{H}/ar{p}</loc>{alts(p)}</url>" for p in sorted(ar_paths) if p != "/404")
     s = s.replace("</urlset>", extra + "\n</urlset>")
     sm.write_text(s)

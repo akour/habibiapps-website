@@ -36,5 +36,23 @@
 "/services/",
 "/testimonials/",
 "/what-came-first/"
+],
+"https://shardfall.habibiapps.com": [
+"/"
+],
+"https://minigames.habibiapps.com": [
+"/",
+"/lantern-hop/",
+"/light-path/",
+"/pair-garden/",
+"/pebble-jar/",
+"/petal-swap/",
+"/sky-stack/",
+"/sprout-surge/",
+"/stream-tiles/",
+"/sun-catcher/",
+"/tidy-shelves/",
+"/tile-pop/",
+"/untangle/"
 ]
 }
