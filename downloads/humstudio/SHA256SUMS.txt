@@ -1,4 +1,4 @@
-2a22fff37428421725bf8309aa62461b0c426d5cbcf9ce142f29a3fc7be19f63  humstudio-1.0.1-linux.tar.gz
-b28332b420fd56c29449cd68f41d3cfcc9431c39315fe823484f1a31e385ed1f  humstudio-1.0.1-mac.zip
-e5651434d57cbae7acdcd8ddf3741f24b17574a3515e9e39f5cf9754a6c10893  humstudio-1.0.1-windows.zip
-af642ee690b892421b07b64db24f4fb7b56a029a70d2c69787e513e317742922  humstudio_1.0.1_all.deb
+d8a557dd96aca94a82fdebcc0cb2f31d8a473adf810716daca2393ac395080a2  humstudio-1.1.0-linux.tar.gz
+da22f37edf6bd4a3d4de23bace087c478ebfcf95c3ff41a63101fc9c5fd58248  humstudio-1.1.0-mac.zip
+859db8b19f51cd0f3d558c7c997718e775f3ca96dda1ba0f5bd2ba6bde35261d  humstudio-1.1.0-windows.zip
+16f5a55d9668f18d0d8277f40f8c8d72cb228456a595c2f1d46f554687cc5a7b  humstudio_1.1.0_all.deb
