@@ -309,6 +309,7 @@ async function recordLoop(withMusic) {
       requestAnimationFrame(loop);
     };
     loop();
+    setTimeout(() => { if (!stopped) { stopped = true; resolve(); } }, (end + 0.4 - ctx.currentTime) * 1000);
   });
   recStop = null;
   srcs.forEach((s) => { try { s && s.stop(); } catch (e) { /* */ } });
@@ -719,7 +720,7 @@ document.addEventListener('keydown', (e) => {
   e.preventDefault(); S.playing ? stopLoop() : startLoop();
 });
 if (NARROW.addEventListener) NARROW.addEventListener('change', () => { if (S.screen === 'studio') draw(); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) { stopLoop(); stopSong(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (recStop) recStop(); stopLoop(); stopSong(); } });
 
 draw();
 window.__hs = { S, E, draw, commit, startSteps };
