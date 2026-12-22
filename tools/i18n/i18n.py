@@ -49,7 +49,7 @@ VOID = {"br", "img", "wbr", "svg", "picture", "source"}
 OPAQUE = {"svg", "code", "picture"}  # kept whole, never translated inside
 SKIP = {"script", "style", "noscript", "template", "pre", "svg", "textarea", "head"}
 ATTRS = ["alt", "title", "aria-label", "placeholder", "aria-description", "data-title", "data-text",
-         "data-intro", "data-label", "data-heading", "data-button"]
+         "data-intro", "data-label", "data-heading", "data-button", "data-eyebrow", "data-body"]
 META = {"description", "twitter:title", "twitter:description", "og:title", "og:description", "og:image:alt"}
 LD_KEYS = {"description", "headline", "text", "name", "caption", "alternativeHeadline", "abstract"}
 LD_KEEP_TYPES = {"Organization", "Person", "Country", "PostalAddress", "ContactPoint", "Occupation"}
