@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" role="img" aria-label="Drawing of studio mode: a scene in preview, a scene on air, and the transition button between them">
+  <rect width="1280" height="900" rx="36" fill="#15191f"/>
+  <!-- scene rail -->
+  <g>
+    <rect x="80" y="64" width="250" height="70" rx="14" fill="#1f242c" stroke="#2c323b" stroke-width="2"/>
+    <rect x="94" y="76" width="26" height="46" rx="5" fill="#5e4a5c"/><rect x="134" y="88" width="120" height="10" rx="5" fill="#8e949e"/><rect x="134" y="106" width="70" height="8" rx="4" fill="#ff5b51"/>
+    <rect x="356" y="64" width="250" height="70" rx="14" fill="#1f242c" stroke="#18b47b" stroke-width="3"/>
+    <rect x="370" y="76" width="26" height="46" rx="5" fill="#202c35"/><rect x="410" y="88" width="130" height="10" rx="5" fill="#8e949e"/><rect x="410" y="106" width="70" height="8" rx="4" fill="#18b47b"/>
+    <rect x="632" y="64" width="250" height="70" rx="14" fill="#1f242c" stroke="#2c323b" stroke-width="2"/>
+    <rect x="646" y="76" width="26" height="46" rx="5" fill="#eec775"/><rect x="686" y="88" width="100" height="10" rx="5" fill="#8e949e"/>
+    <rect x="908" y="64" width="292" height="70" rx="14" fill="#1f242c" stroke="#2c323b" stroke-width="2"/>
+    <rect x="922" y="76" width="26" height="46" rx="5" fill="#f5f3ec"/><rect x="962" y="88" width="140" height="10" rx="5" fill="#8e949e"/>
+  </g>
+  <!-- preview frame (9:16) -->
+  <g>
+    <rect x="164" y="186" width="370" height="658" rx="26" fill="#202c35" stroke="#18b47b" stroke-width="6"/>
+    <rect x="200" y="250" width="110" height="12" rx="6" fill="#eec775"/>
+    <rect x="200" y="282" width="290" height="34" rx="8" fill="#f5f3ec"/>
+    <rect x="200" y="328" width="220" height="34" rx="8" fill="#f5f3ec"/>
+    <g fill="none" stroke="#3a434e" stroke-width="4">
+      <rect x="200" y="410" width="298" height="64" rx="14"/>
+      <rect x="200" y="490" width="298" height="64" rx="14"/>
+      <rect x="200" y="650" width="298" height="64" rx="14"/>
+    </g>
+    <rect x="200" y="570" width="298" height="64" rx="14" fill="#18b47b"/>
+    <circle cx="232" cy="442" r="12" fill="#3a434e"/><circle cx="232" cy="522" r="12" fill="#3a434e"/><circle cx="232" cy="602" r="12" fill="#f5f3ec"/><circle cx="232" cy="682" r="12" fill="#3a434e"/>
+    <rect x="260" y="436" width="160" height="12" rx="6" fill="#8e949e"/><rect x="260" y="516" width="130" height="12" rx="6" fill="#8e949e"/><rect x="260" y="596" width="180" height="12" rx="6" fill="#f5f3ec"/><rect x="260" y="676" width="120" height="12" rx="6" fill="#8e949e"/>
+    <rect x="200" y="780" width="120" height="10" rx="5" fill="#8e949e"/>
+  </g>
+  <!-- transition button -->
+  <g>
+    <rect x="574" y="452" width="132" height="132" rx="30" fill="#eec775"/>
+    <path d="M612 518h50m-18-20 20 20-20 20" fill="none" stroke="#1c1300" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- program frame (9:16), on air -->
+  <g>
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3442"/><stop offset=".6" stop-color="#5e4a5c"/><stop offset="1" stop-color="#c98a6b"/></linearGradient>
+    <clipPath id="pg"><rect x="746" y="186" width="370" height="658" rx="26"/></clipPath></defs>
+    <rect x="746" y="186" width="370" height="658" rx="26" fill="url(#sky)"/>
+    <g clip-path="url(#pg)" fill="#1a1f27" opacity=".85">
+      <circle cx="931" cy="500" r="72"/>
+      <path d="M800 844c0-130 60-230 131-230s131 100 131 230z"/>
+    </g>
+    <rect x="746" y="186" width="370" height="658" rx="26" fill="none" stroke="#ff3b30" stroke-width="6"/>
+    <rect x="776" y="216" width="78" height="34" rx="9" fill="#ff3b30"/><circle cx="796" cy="233" r="7" fill="#fff"/><rect x="810" y="228" width="32" height="10" rx="5" fill="#fff"/>
+    <rect x="776" y="282" width="210" height="40" rx="14" fill="#000" opacity=".4"/><rect x="792" y="296" width="44" height="12" rx="6" fill="#eec775"/><rect x="846" y="296" width="120" height="12" rx="6" fill="#f5f3ec"/>
+    <rect x="776" y="334" width="170" height="40" rx="14" fill="#000" opacity=".4"/><rect x="792" y="348" width="40" height="12" rx="6" fill="#eec775"/><rect x="842" y="348" width="86" height="12" rx="6" fill="#f5f3ec"/>
+    <rect x="776" y="740" width="310" height="70" rx="12" fill="#f5f3ec"/><rect x="776" y="740" width="14" height="70" fill="#eec775"/><rect x="808" y="756" width="90" height="10" rx="5" fill="#8e949e"/><rect x="808" y="778" width="190" height="16" rx="8" fill="#202c35"/>
+  </g>
+</svg>
