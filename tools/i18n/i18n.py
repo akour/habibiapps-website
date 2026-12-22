@@ -34,6 +34,7 @@ PAGES = json.loads(pathlib.Path(os.environ["I18N_PAGES"]).read_text()) if os.env
     "testimonials/index.html", "ahmed-akour/index.html", "privacy/index.html", "404.html",
     "habibihorde/index.html", "mosaicdrop/index.html", "balanceblast/index.html",
     "lattematch/index.html", "what-came-first/index.html", "comment-draft/index.html", "vstream/index.html",
+    "humstudio/index.html",
 ]
 EXTRA = HERE / "pages-extra.json"  # more pages (Card Games) added by later batches
 if EXTRA.exists() and not os.environ.get("I18N_PAGES"):
