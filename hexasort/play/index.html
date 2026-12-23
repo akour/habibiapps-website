@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Play Hexa Sort — Habibi Apps</title>
+<meta name="description" content="Play Hexa Sort free in your browser. Drag ceramic hex stacks, cascade matching colours and clear runs of ten. No ads, no sign-up.">
+<link rel="canonical" href="https://habibiapps.com/hexasort/play/">
+<link rel="icon" href="/assets/studio-mark.svg" type="image/svg+xml">
+<meta name="theme-color" content="#d9cbb3">
+<meta property="og:title" content="Hexa Sort — play free in your browser">
+<meta property="og:image" content="https://habibiapps.com/assets/hexasort/hero.webp">
+<meta property="og:url" content="https://habibiapps.com/hexasort/play/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hexasort/play/game.css">
+<link rel="stylesheet" href="/assets/analytics-consent.css">
+<script defer src="/assets/analytics-consent.js"></script>
+</head>
+<body>
+<canvas id="stage" aria-label="Hexa Sort board"></canvas>
+<div id="topbar">
+  <div class="bar-left">
+    <a class="chip" href="https://habibiapps.com/">‹ habibiapps.com</a>
+    <a class="chip" href="/hexasort/">Hexa Sort</a>
+    <a class="chip" href="/privacy/#privacy-settings" data-privacy-settings>Privacy choices</a>
+  </div>
+  <div class="stats">
+    <div class="chip"><span>Level</span> <b id="lvl">1</b></div>
+    <div class="chip"><span>Score</span> <b id="score">0</b></div>
+    <div class="chip"><span>Coins</span> <b id="coins">0</b></div>
+    <div class="chip"><span>Goal</span> <b id="goal">0/40</b></div>
+  </div>
+  <div class="bar-right">
+    <button class="text-btn" id="modeBtn" type="button">Endless</button>
+    <button class="icon-btn" id="muteBtn" type="button" aria-pressed="false" aria-label="Mute sound">♪</button>
+  </div>
+</div>
+<div id="boosters">
+  <button class="booster" id="hammerBtn" type="button">Hammer<small>40 coins</small></button>
+  <button class="booster" id="swapBtn" type="button">Swap<small>50 coins</small></button>
+  <button class="booster" id="refreshBtn" type="button">Refresh<small>30 coins</small></button>
+</div>
+<p id="hint">Drag a stack onto an empty hex</p>
+<div id="floaters"></div>
+<div id="banner"></div>
+<div class="overlay" id="endOv" hidden>
+  <div class="card">
+    <h2 id="endTitle">Board full</h2>
+    <p id="endCopy">No tray stack fits on an open hex.</p>
+    <div class="stats-grid">
+      <div><span>Score</span><b id="endScore">0</b></div>
+      <div><span>Best combo</span><b id="endCombo">0</b></div>
+      <div><span>Tiles cleared</span><b id="endCleared">0</b></div>
+      <div><span>High score</span><b id="endBest">0</b></div>
+    </div>
+    <div class="row">
+      <button type="button" id="retryBtn">Play again</button>
+      <a class="btn alt" href="https://habibiapps.com/">habibiapps.com</a>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="winOv" hidden>
+  <div class="card">
+    <h2>Level clear</h2>
+    <p id="winCopy">The hex board is tidy again.</p>
+    <div class="row">
+      <button type="button" id="nextBtn">Next level</button>
+      <button type="button" class="alt" id="endlessBtn">Endless mode</button>
+    </div>
+  </div>
+</div>
+<script src="/hexasort/play/game.js"></script>
+</body>
+</html>
