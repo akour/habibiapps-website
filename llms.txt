@@ -40,9 +40,10 @@ The site is also in Arabic (Modern Standard Arabic), at https://habibiapps.com/a
 
 ## Products
 
-Void Stack and Habibi, Run! are published on Google Play. Habibi Horde and Melon Drop are free to play in the browser. Habibi Horde has a mobile version in development. The other four games with local product pages below are in development; no release dates are announced.
+Void Stack and Habibi, Run! are published on Google Play. Habibi Horde, Melon Drop, and Hexa Sort are free to play in the browser. Habibi Horde has a mobile version in development. The other four games with local product pages below are in development; no release dates are announced.
 
 - [Habibi Horde](https://habibiapps.com/habibihorde/): Free 3D crowd battler playable in the browser at https://habibiapps.com/habibihorde/play/. Players pour the Golden Dallah to multiply Habibis through arches and smash the sand fortresses of Zaffar the Grumpy; upgrades and cosmetic skins are bought with in-game dinars, with no ads or sign-up. A mobile version is in development.
+- [Hexa Sort](https://habibiapps.com/hexasort/): Free hex tile puzzle playable in the browser at https://habibiapps.com/hexasort/play/. Players drag ceramic hex stacks onto an angled board, cascade matching top colours and clear runs of ten or more. Levels, Endless mode, coins and three boosters; progress stays on the device, with no ads or sign-up.
 - [Melon Drop](https://habibiapps.com/melondrop/): Free Suika-style fruit merge game playable in the browser at https://habibiapps.com/melondrop/play/. Players drop fruit into a box, merge matching pairs through eleven tiers from cherry to giant watermelon, and keep the pile below the danger line. No ads and no sign-up.
 - [Balance Blast](https://habibiapps.com/balanceblast/): Physics-driven block puzzle from Habibi Apps focused on clearing lines, managing weight and torque, and keeping the scale balanced.
 - [3 Match Latte](https://habibiapps.com/lattematch/): Cosy coffee-shop match-3 puzzle with three orders per shift, no timers, no lives, and offline play.
@@ -70,7 +71,7 @@ Void Stack and Habibi, Run! are published on Google Play. Habibi Horde and Melon
 - Other brand by the same founder: Sorted / Sort3d, https://sort3d.space/, founded September 2026.
 - Focus areas: App Store Optimization (ASO), Answer Engine Optimization (AEO), mobile publishing, launch strategy, LiveOps.
 - Published on Google Play: Void Stack, Juha's Bad Day: Habibi, Run!.
-- Playable in the browser: Habibi Horde (https://habibiapps.com/habibihorde/play/; mobile version in development) and Melon Drop (https://habibiapps.com/melondrop/play/).
+- Playable in the browser: Habibi Horde (https://habibiapps.com/habibihorde/play/; mobile version in development), Melon Drop (https://habibiapps.com/melondrop/play/), and Hexa Sort (https://habibiapps.com/hexasort/play/).
 - In development, no announced release dates: Balance Blast, 3 Match Latte, Mosaic Drop, What Came First?.
 - Client feedback at https://habibiapps.com/testimonials/ is preserved from an archived Fiverr profile; five five-star reviews for ASO work.
 - No ranking, install, or AI-citation outcome is guaranteed for any service.
