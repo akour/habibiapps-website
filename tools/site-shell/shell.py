@@ -10,6 +10,7 @@ BRAND = f'<a class="hb-brand" href="{H}/" aria-label="Habibi Apps home" translat
 PLAY_NOW = [
     ("Shard Fall", "https://shardfall.habibiapps.com/", "Browser"),
     ("Habibi Horde", f"{H}/habibihorde/", "Browser"),
+    ("Melon Drop", f"{H}/melondrop/", "Browser"),
     ("Void Stack", "https://play.google.com/store/apps/details?id=com.oneapps.voidstack", "Android"),
     ("Habibi, Run!", "https://play.google.com/store/apps/details?id=com.oneapps.habibirun", "Android"),
 ]
@@ -66,7 +67,8 @@ def header(current="", section="", ar_href=""):
 def footer(more=""):
     cols = [
         ("Play", [("Shard Fall", "https://shardfall.habibiapps.com/"), ("Mini Games", "https://minigames.habibiapps.com/"),
-                  ("Card Games", f"{H}/cardgames/"), ("Habibi Horde", f"{H}/habibihorde/"), ("All our games", f"{H}/#games")]),
+                  ("Card Games", f"{H}/cardgames/"), ("Habibi Horde", f"{H}/habibihorde/"),
+                  ("Melon Drop", f"{H}/melondrop/"), ("All our games", f"{H}/#games")]),
         ("Habibi Apps", [("About the studio", f"{H}/about/"), ("Growth studio", f"{H}/services/"), ("Selected work", f"{H}/case-studies/"),
                          ("Client feedback", f"{H}/testimonials/"), ("Ahmed Akour", f"{H}/ahmed-akour/")]),
         ("Get in touch", [("akour@habibiapps.com", "mailto:akour@habibiapps.com"), ("Let’s talk", f"{H}/#contact"),

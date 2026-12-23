@@ -5,7 +5,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from shell import header, footer, H
 COUNTRIES = [("jordan","Jordan"),("india","India"),("china","China"),("united-states","United States"),("indonesia","Indonesia"),
              ("pakistan","Pakistan"),("nigeria","Nigeria"),("brazil","Brazil"),("bangladesh","Bangladesh"),("russia","Russia")]
-GAMEPAGES = {"habibihorde","mosaicdrop","balanceblast","lattematch","what-came-first"}
+GAMEPAGES = {"habibihorde","melondrop","mosaicdrop","balanceblast","lattematch","what-came-first"}
 
 
 def url_of(rel):
