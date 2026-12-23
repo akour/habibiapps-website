@@ -23,7 +23,7 @@
   let muted = loadAudio();
   let mode = "levels";
   let level = save.level || 1;
-  let coins = save.coins || 40;
+  let coins = Number.isFinite(save.coins) ? save.coins : 40;
   let high = save.high || 0;
   let score = 0;
   let cleared = 0;
@@ -52,7 +52,13 @@
   function loadSave() {
     try {
       const s = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
-      if (s && typeof s === "object") return s;
+      if (s && typeof s === "object") {
+      return {
+        level: Number.isFinite(s.level) ? s.level : 1,
+        coins: Number.isFinite(s.coins) ? s.coins : 40,
+        high: Number.isFinite(s.high) ? s.high : 0,
+      };
+    }
     } catch (e) {}
     return { level: 1, coins: 40, high: 0 };
   }
