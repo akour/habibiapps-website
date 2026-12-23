@@ -1,26 +1,55 @@
 (() => {
   const measurementId = "G-WPJDCWYN5E";
   const consentKey = "habibiapps.analyticsConsent";
+  const cookieName = "hb-analytics";
   const appNames = {
     "com.oneapps.voidstack": "void_stack",
     "com.oneapps.habibirun": "habibi_run",
   };
-  const T = (document.documentElement.lang || "").slice(0, 2) === "ar" ? {
-    title: "خيارات الخصوصية", read: "اقرأ إشعار الخصوصية", link: "/ar/privacy/", allow: "السماح بالتحليلات", deny: "رفض",
+  const arabic = (document.documentElement.lang || "").slice(0, 2) === "ar";
+  const T = arabic ? {
+    title: "خيارات الخصوصية", read: "اقرأ إشعار الخصوصية", link: "https://habibiapps.com/ar/privacy/", allow: "السماح بالتحليلات", deny: "رفض",
     body: "اسمح لـ Google Analytics بقياس زيارات الصفحات والنقرات على روابط Google Play والبريد الإلكتروني. يمكنك تغيير اختيارك في أي وقت.",
   } : {
-    title: "Your privacy choices", read: "Read our privacy notice", link: "/privacy/", allow: "Allow analytics", deny: "Reject",
+    title: "Your privacy choices", read: "Read our privacy notice", link: "https://habibiapps.com/privacy/", allow: "Allow analytics", deny: "Reject",
     body: "Allow Google Analytics to measure page visits and clicks to our Google Play and email links. You can change your choice at any time.",
   };
   let analyticsLoaded = false;
   let banner;
 
-  function storedChoice() {
+  function onHabibi() {
+    return /(^|\.)habibiapps\.com$/.test(location.hostname);
+  }
+
+  function cookieChoice() {
+    const match = document.cookie.match(/(?:^|;\s*)hb-analytics=(granted|denied)/);
+    return match ? match[1] : null;
+  }
+
+  function saveChoice(value) {
+    const secure = location.protocol === "https:" ? "; Secure" : "";
+    const domain = onHabibi() ? "; domain=.habibiapps.com" : "";
+    document.cookie = `${cookieName}=${value}; path=/; max-age=31536000; SameSite=Lax${secure}${domain}`;
     try {
-      return window.localStorage.getItem(consentKey);
+      window.localStorage.setItem(consentKey, value);
+    } catch {
+      // Cookie storage is enough when localStorage is blocked.
+    }
+  }
+
+  function storedChoice() {
+    const fromCookie = cookieChoice();
+    if (fromCookie) return fromCookie;
+    try {
+      const fromStore = window.localStorage.getItem(consentKey);
+      if (fromStore === "granted" || fromStore === "denied") {
+        saveChoice(fromStore);
+        return fromStore;
+      }
     } catch {
       return null;
     }
+    return null;
   }
 
   function loadAnalytics() {
@@ -36,6 +65,8 @@
     window.gtag("config", measurementId, {
       page_location: `${window.location.origin}${window.location.pathname}`,
       page_title: document.title,
+      cookie_domain: onHabibi() ? "habibiapps.com" : "auto",
+      cookie_flags: location.protocol === "https:" ? "SameSite=Lax;Secure" : "SameSite=Lax",
     });
 
     const script = document.createElement("script");
@@ -69,11 +100,7 @@
         const choice = event.target.closest("button[data-analytics-choice]");
         if (!choice) return;
         const allowed = choice.dataset.analyticsChoice === "allow";
-        try {
-          window.localStorage.setItem(consentKey, allowed ? "granted" : "denied");
-        } catch {
-          // The choice still applies for this page view when storage is unavailable.
-        }
+        saveChoice(allowed ? "granted" : "denied");
         if (allowed) {
           loadAnalytics();
         } else {
