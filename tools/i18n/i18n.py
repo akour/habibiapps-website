@@ -32,7 +32,7 @@ TODO = HERE / "todo.json"
 PAGES = json.loads(pathlib.Path(os.environ["I18N_PAGES"]).read_text()) if os.environ.get("I18N_PAGES") else [
     "index.html", "about/index.html", "services/index.html", "case-studies/index.html",
     "testimonials/index.html", "ahmed-akour/index.html", "privacy/index.html", "404.html",
-    "habibihorde/index.html", "mosaicdrop/index.html", "balanceblast/index.html",
+    "habibihorde/index.html", "melondrop/index.html", "mosaicdrop/index.html", "balanceblast/index.html",
     "lattematch/index.html", "what-came-first/index.html", "comment-draft/index.html", "vstream/index.html",
     "humstudio/index.html",
 ]
