@@ -44,6 +44,8 @@ def page(*, title, desc, path, depth, body, ld, crumbs):
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{canon}"><meta property="og:site_name" content="Habibi Apps"><meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="{up}assets/cg.css?v={VERSION}">
 <script type="application/ld+json">{json.dumps(graph, ensure_ascii=False)}</script>
+<link rel="stylesheet" href="/assets/analytics-consent.css">
+<script defer src="/assets/analytics-consent.js"></script>
 <script defer src="/assets/signup.js" data-site="habibiapps"></script>
 </head><body id="top"><a class="skip" href="#main">Skip to content</a>
 <div class="wrap"><header class="site-header"><a class="brand" href="https://habibiapps.com/" aria-label="Habibi Apps home"><span class="brand-symbol" aria-hidden="true">h<span>↗</span></span>habibi<span class="brand-light">apps</span></a>
