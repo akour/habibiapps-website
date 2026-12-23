@@ -160,6 +160,7 @@ export function headerSwitch(container) {
 export const GAMES = [
   ['Shard Fall', 'https://shardfall.habibiapps.com/', 'Browser'],
   ['Habibi Horde', 'https://habibiapps.com/habibihorde/', 'Browser'],
+  ['Melon Drop', 'https://habibiapps.com/melondrop/', 'Browser'],
   ['Hexa Sort', 'https://habibiapps.com/hexasort/', 'Browser'],
   ['Void Stack', 'https://play.google.com/store/apps/details?id=com.oneapps.voidstack', 'Android'],
   ['Habibi, Run!', 'https://play.google.com/store/apps/details?id=com.oneapps.habibirun', 'Android'],
