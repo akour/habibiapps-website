@@ -1,5 +1,5 @@
 (() => {
-  const measurementId = "G-WPJDCWYN5E";
+  const measurementId = "G-F5TGN8LVSZ";
   const consentKey = "habibiapps.analyticsConsent";
   const cookieName = "hb-analytics";
   const appNames = {
