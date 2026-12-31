@@ -1,55 +1,12 @@
 {
-  "checkedAt": "2026-12-30T07:35:41.279Z",
-  "newJobs": [
-    {
-      "company": "Confidencial",
-      "title": "Mobile Growth Manager",
-      "priority": "High",
-      "category": "general",
-      "source": "LinkedIn",
-      "mode": "remote",
-      "location": "Beijing, China",
-      "url": "https://www.linkedin.com/jobs/view/4504784606",
-      "active": true,
-      "discoveredAt": "2026-12-30T07:34:09.938Z",
-      "matchScore": 75,
-      "fit": "Strong",
-      "why": "Profile match: matches mobile growth manager and growth; matches the target seniority; remote matches the work preference.",
-      "lastStatus": 429,
-      "lastChecked": "2026-12-30T07:35:40.031Z",
-      "checkNote": "inconclusive-429",
-      "roleMatch": true,
-      "modeMatch": true,
-      "locationMatch": true
-    },
-    {
-      "company": "Recrew AI",
-      "title": "Paid Marketing Manager– App Growth",
-      "priority": "High",
-      "category": "general",
-      "source": "LinkedIn",
-      "mode": "remote",
-      "location": "Delhi, India",
-      "url": "https://www.linkedin.com/jobs/view/4507348440",
-      "active": true,
-      "discoveredAt": "2026-12-30T07:34:09.938Z",
-      "matchScore": 75,
-      "fit": "Strong",
-      "why": "Profile match: matches growth; matches the target seniority; remote matches the work preference.",
-      "lastStatus": 429,
-      "lastChecked": "2026-12-30T07:35:40.083Z",
-      "checkNote": "inconclusive-429",
-      "roleMatch": true,
-      "modeMatch": true,
-      "locationMatch": true
-    }
-  ],
+  "checkedAt": "2026-12-31T07:39:34.666Z",
+  "newJobs": [],
   "closedJobs": [],
   "totals": {
-    "active": 2060,
-    "aso": 20,
-    "remote": 1283,
-    "linkedIn": 1214,
-    "companySources": 846
+    "active": 2055,
+    "aso": 19,
+    "remote": 1279,
+    "linkedIn": 1210,
+    "companySources": 845
   }
 }
