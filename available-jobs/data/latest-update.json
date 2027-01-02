@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2027-01-01T07:51:43.674Z",
+  "checkedAt": "2027-01-02T07:28:13.878Z",
   "newJobs": [],
   "closedJobs": [],
   "totals": {
-    "active": 2054,
+    "active": 2052,
     "aso": 19,
-    "remote": 1277,
-    "linkedIn": 1208,
+    "remote": 1275,
+    "linkedIn": 1206,
     "companySources": 846
   }
 }
